@@ -4,9 +4,10 @@ Usage: python3 -I lint_mermaid.py <file.md> [more.md ...]
 
 Checks what breaks rendering silently or misleads a reader, without a browser: unmatched
 fences, C4 element ids used before they are declared, boundary typos, unbalanced braces,
-template placeholders, undeclared sequence participants and alt/end balance. A reply to the
-actor after an `end` is a warning, not a failure: it is fine when it holds for every branch,
-and only a reader can judge that (diagram honesty).
+template placeholders, undeclared sequence participants, alt/end balance and a ';' inside
+sequence message or note text (Mermaid ends a statement at ';'; write `#59;` for a literal one).
+A reply to the actor after an `end` is a warning, not a failure: it is fine when it holds for
+every branch, and only a reader can judge that (diagram honesty).
 Exit 0 when every block passes (warnings allowed), 1 otherwise. Standard library only.
 """
 
@@ -20,6 +21,12 @@ C4_DECL = re.compile(
 C4_REL = re.compile(r"\bRel\w*\((\w+),\s*(\w+)")
 SEQ_DECL = re.compile(r"^\s*(?:participant|actor)\s+(\w+)", re.M)
 SEQ_MSG = re.compile(r"^\s*(\w+)\s*-{1,2}>>?\+?-?\s*(\w+)\s*:", re.M)
+SEQ_TEXT = re.compile(
+    r"^\s*(?:\w+\s*-{1,2}[->x)]>?\+?-?\s*\w+|note\s+(?:over|left of|right of)\s+[\w,\s]+?)"
+    r"\s*:(.*)$",
+    re.I,
+)
+ENTITY = re.compile(r"#\w+;")
 PLACEHOLDER = re.compile(r'"<[^">]+>"|\(<[^)>]+>\)|:\s*<[^>]+>\s*$', re.M)
 
 
@@ -48,6 +55,10 @@ def lint_sequence(block: str) -> tuple[list[str], list[str]]:
         for ident in (src, dst):
             if ident not in declared:
                 problems.append(f"participant '{ident}' is not declared")
+    for ln in block.splitlines():
+        m = SEQ_TEXT.match(ln)
+        if m and ";" in ENTITY.sub("", m.group(1)):
+            problems.append(f"';' in message text ends the Mermaid statement: {ln.strip()}")
     opens = len(re.findall(r"^\s*(?:alt|opt|loop|par|critical|break)\b", block, re.M))
     ends = len(re.findall(r"^\s*end\b", block, re.M))
     if opens != ends:
