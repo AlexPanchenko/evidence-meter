@@ -24,10 +24,10 @@ A standard-library script that reads a feature's `tasks/` folder and reports mis
 ## Definition of Done
 
 - [ ] reports tasks.json vs task front matter vs tracker.md mismatches in deps, status and files_hint
-- [ ] reports a hidden dependency: task X links or names a file that task Y's files_hint edits, and X does not list Y in deps; a fixture proves it
-- [ ] reports nothing on the current tree
+- [ ] reports a hidden dependency: task X links to or names by path a file that task Y's files_hint edits, and X does not list Y in deps; the rule matches links and paths, not prose; a fixture proves it
+- [ ] a real finding on the current tree is reported, not fixed, by the executor
 - [ ] `make check` passes
 
 ## Notes
 
-Needs `pytest` testpaths to include `tools`.
+testpaths are set on main (pre-step); do not edit pyproject.toml.

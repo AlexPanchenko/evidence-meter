@@ -25,8 +25,9 @@ Report a `;` inside sequence message text as a failure, with the line. Test next
 
 - [ ] a test that fails first: a `;` inside sequence message text is reported, because Mermaid ends a statement at `;`
 - [ ] the SAD and the plugin-run SAD still pass the lint
+- [ ] after integration, the fixed lint passes on both SADs as merged with T12
 - [ ] `make check` passes
 
 ## Notes
 
-The installed copy in `.claude/skills/sad-builder/` is out of scope; copy it by hand after merge (the sandbox blocks writes under `.claude/`). Needs `pytest` testpaths to include the scripts folder.
+The installed copy in `.claude/skills/sad-builder/` is out of scope; copy it by hand after merge (the sandbox blocks writes under `.claude/`). testpaths are set on main (pre-step); do not edit pyproject.toml.

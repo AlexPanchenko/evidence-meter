@@ -24,7 +24,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "docs/skills-draft/sad-builder/scripts", "tools"]
 # .env files are read-denied in the agent sandbox; never collect them.
 addopts = "-ra --strict-markers --ignore=.env --ignore=.env.example"
 
