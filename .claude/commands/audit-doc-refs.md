@@ -7,7 +7,7 @@ it writes `docs/audits/doc-refs-<date>.md` and changes nothing else.
 
 Today: !`date +%F`
 
-Markdown files in docs/ with line counts (past audit reports and this draft folder are left out, so the
+Markdown files in docs/ with line counts (past audit reports are left out, so the
 audit does not audit itself):
 
 !`find docs -name '*.md' -not -path 'docs/audits/*' | sort | xargs wc -l`
