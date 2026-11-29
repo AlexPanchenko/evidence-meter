@@ -2,7 +2,7 @@
 status: Approved
 owner: "capstone owner"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-11-24"
+updated_at: "2026-11-29"
 feature_size: "M"
 stage: "03"
 ticket: "none (capstone F1)"
@@ -43,6 +43,9 @@ Traceability:
   0007 and 0008, `contracts/cli.md` and `data-model.md`. New: AC-10b (a re-run with a retired version is
   refused) and AC-11 (the order of refusals). The pass rules and Snapshot went to CONTEXT.md. §8 questions 1
   and 2 are closed by F1 ADR 0003 and 0001; KPI 3 is deferred because a refused run records nothing.
+- Contract deferrals closed (T12, owner, 2026-11-29; `contracts/api-sync-report.md` Deferrals 1-3): AC-06 now
+  covers `import` with the same code `period_not_closed`; new AC-12 refuses an unreadable or malformed
+  snapshot file with `snapshot_invalid` (F1 ADR 0007). Bad arguments stay usage errors (exit 2), not refusals.
 
 ## 2. Goals
 
@@ -129,10 +132,10 @@ Traceability:
 **When** the Lead computes cycle time for any team and period
 **Then** the system stops with a message that the definitions file is missing and records nothing
 
-### AC-06 (US-01) — error
+### AC-06 (US-01, US-04) — error
 **Given** the period is not closed yet, for example the current month
-**When** the Lead computes cycle time for it
-**Then** the system refuses and tells the Lead that the period must be closed first
+**When** the Lead computes cycle time for it, or imports a snapshot file for it
+**Then** the system refuses with `period_not_closed`, tells the Lead that the period must be closed first, and computes and stores nothing; `import` checks the period before it reads the file
 
 ### AC-07 (US-04) — cross-context
 **Given** no closed snapshot exists for team-beta and 2026-10
@@ -163,6 +166,11 @@ Traceability:
 **Given** more than one refusal applies, for example a period that is not closed and no snapshot
 **When** the Lead computes cycle time
 **Then** the system shows one reason, the first in this order: breakdown by person, period not closed, definitions file missing, version retired, snapshot missing, unmapped states; it computes and records nothing
+
+### AC-12 (US-04) — error (unreadable or malformed snapshot file)
+**Given** a closed period 2026-10 and a snapshot file for team-alpha that cannot be read, is not valid JSON, or does not have the snapshot shape
+**When** the Lead imports it for team-alpha and 2026-10
+**Then** the system refuses with `snapshot_invalid`, tells the Lead the file is unreadable or not a snapshot, and writes nothing to the database: no snapshot, no transitions, no event. The reply names no issue key and no person field
 
 ## 6. Non-functional requirements
 

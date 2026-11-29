@@ -2,7 +2,7 @@
 status: Draft
 owner: "capstone owner"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-11-23"
+updated_at: "2026-11-29"
 feature_size: M
 stage: "04-05"
 ticket: "none (capstone F1)"
@@ -277,7 +277,11 @@ sequenceDiagram
 
 Every branch of flow 2 writes nothing; each reply exits with a non-zero code distinct from the defect's.
 
-### Flow 3: import a snapshot file (precondition of AC-07)
+Usage errors get no §6 branch (owner, T12): bad arguments (for example `--period 2026-13` or a missing
+`--team`) and a malformed definitions file stop with exit 2 before any check and before any write. They are
+not refusals and carry no refusal code (F1 ADR 0007); `contracts/cli.md` lists exit 2.
+
+### Flow 3: import a snapshot file (precondition of AC-07; AC-06, AC-12)
 
 ```mermaid
 sequenceDiagram
@@ -288,23 +292,28 @@ sequenceDiagram
     participant D as data-store
 
     Note over C,S: Precondition: a snapshot file for one team and one period on the Lead's machine
-    C->>S: import the snapshot file for team-alpha, 2026-10
-    S->>F: read the file once
-    F-->>S: issues with state transitions and other fields
-    alt file unreadable or not the snapshot shape
-        S-->>C: import error, nothing stored, non-zero exit
-    else valid file
-        S->>S: keep allowed fields only (issue key, states, timestamps in UTC), drop person fields
-        S->>S: canonical form and its SHA-256 hash
-        S->>D: find snapshot by team, period and hash
-        alt no snapshot with this hash
-            S->>D: insert snapshot and its issue transitions (one transaction)
-            Note over S,D: persists snapshot (team, period, hash, imported at) and issue transitions (snapshot, issue key, from state, to state, at)
-            D-->>S: stored
-            S-->>C: new snapshot with issue and transition counts and its hash
-            C->>C: dispatch TrackerSnapshotCollected (no listener yet)
-        else same team, period and hash already stored
-            S-->>C: identical to the stored snapshot, nothing stored, no event
+    C->>C: check the period is closed (Period.is_closed in UTC)
+    alt period not closed
+        Note over C: period_not_closed, file not read, nothing stored, exit 3
+    else period closed
+        C->>S: import the snapshot file for team-alpha, 2026-10
+        S->>F: read the file once
+        F-->>S: issues with state transitions and other fields
+        alt file unreadable, not JSON or not the snapshot shape
+            S-->>C: Refusal snapshot_invalid, nothing written to the database, no event, exit 3
+        else valid file
+            S->>S: keep allowed fields only (issue key, states, timestamps in UTC), drop person fields
+            S->>S: canonical form and its SHA-256 hash
+            S->>D: find snapshot by team, period and hash
+            alt no snapshot with this hash
+                S->>D: insert snapshot and its issue transitions (one transaction)
+                Note over S,D: persists snapshot (team, period, hash, imported at) and issue transitions (snapshot, issue key, from state, to state, at)
+                D-->>S: stored
+                S-->>C: new snapshot with issue and transition counts and its hash
+                C->>C: dispatch TrackerSnapshotCollected (no listener yet)
+            else same team, period and hash already stored
+                S-->>C: identical to the stored snapshot, nothing stored, no event
+            end
         end
     end
     Note over C,D: Postcondition: compute reads the latest snapshot for the team and period (by imported at)
@@ -319,7 +328,7 @@ measurements keep pointing at it (F1 ADR 0003, F1 ADR 0008).
 |---|---|---|
 | `TrackerSnapshotCollected` | Collection | published by the `import` command after a new snapshot (not on a no-op); no listener yet |
 | `GitHistoryCollected` | Collection | not yet: no Git source in F1 (§11 debt) |
-| `CollectionFailed` | Collection | not yet: an import error is printed to the terminal; Reporting does not exist (§11 debt) |
+| `CollectionFailed` | Collection | not yet: an import refusal (`period_not_closed`, `snapshot_invalid`) is printed to the terminal; Reporting does not exist (§11 debt) |
 | `DefinitionVersionPublished` | Definitions | not yet: the file is read at run time (§11 debt) |
 | `DefinitionVersionRetired` | Definitions | not yet as an event: retirement is read from the file at run time and refused (AC-10) (§11 debt) |
 | `MetricComputed` | Computation | published by `compute` after a new measurement; no listener until Evidence Guard |
@@ -342,17 +351,19 @@ measurements keep pointing at it (F1 ADR 0003, F1 ADR 0008).
 | AC-03 | Critical flow 1: compute and re-run | branch | `else same key, same value and inputs`; `else same key, different value or inputs` (defect) |
 | AC-04 | Critical flow 2: refusals | branch | `else states the state map does not cover` |
 | AC-05 | Critical flow 2: refusals | branch | `else definitions file absent` |
-| AC-06 | Critical flow 2: refusals | branch | `else period not closed` |
+| AC-06 | Critical flow 2: refusals; Flow 3: import a snapshot file | branch | `else period not closed`; flow 3 `alt period not closed` |
 | AC-07 | Critical flow 2: refusals; Flow 3: import a snapshot file | branch | `else no snapshot for team and period`; flow 3 is the fix it names |
 | AC-08 | Critical flow 1: compute and re-run | flow | step "map states, build passes (a reopen starts a pass)" |
 | AC-09 | Critical flow 2: refusals | branch | `alt breakdown by person requested` |
 | AC-10 | Critical flow 2: refusals | branch | `else requested version retired` |
+| AC-12 | Flow 3: import a snapshot file | branch | `alt file unreadable, not JSON or not the snapshot shape` |
 
-Coverage: 7/7 user stories · 11/11 ACs — 0 non-runtime N/A.
+Coverage: 7/7 user stories · 12 ACs listed — 0 non-runtime N/A. AC-10b and AC-11 (added by the PRD clarify
+pass) have no row yet; both are realized by flow 2 (`else requested version retired`; the order of its `alt`).
 
 **Flags:**
 - Flow 3 adds participant `external-system (snapshot file)`; §5 declares it as `System_Ext(snap)`, so no new participant for architecture-design.
-- Open for data-model: whether `import` refuses a snapshot of a period that is not closed yet; the SAD is silent (compute refuses it, AC-06).
+- Closed (owner, T12): `import` refuses a period that is not closed with `period_not_closed` before it reads the file (PRD AC-06, flow 3).
 - Flows 1 and 2 predate this skill and carry no persist notes; their writes are `computation_measurements` and `computation_state_maps` (§5 touch list).
 
 ## 7. Deployment view
@@ -367,10 +378,11 @@ run-time target; each import adds one snapshot's rows, so the file grows by impo
 
 | Concept | Convention | Where defined |
 |---|---|---|
-| Logging | stderr only; refusal codes, counts and hashes, never a person field, a tracker state name, a team id, a definition id or an issue key | here |
+| Logging | log records (stderr): refusal codes, counts and hashes only; never a person field, a tracker state name, a team id, a definition id or an issue key | here |
+| Terminal replies | the result on stdout and the `Refused:` or `Defect:` line on stderr, for the local Lead only: may echo identifiers the Lead passed in (team id, period, definition id, version) and the state names and state map AC-02 and AC-04 show; never a person field, never an issue key | here (owner, T12), PRD §6.1 |
 | Authentication | none: CLI only, no data-serving surface; OIDC arrives with the first one (repo ADR 0004) | [F1 ADR 0001](adr/0001-entrypoints-serve-f1-through-the-cli-only.md) |
 | Capability rule | Team-level only; `--by` accepts `team` or `person`, and `person` is refused (`person_breakdown_refused`) before any I/O; `--version N` names a definition version (default: the current one, AC-10) | AGENTS.md, PRD AC-09 |
-| Refusal codes | closed list, one per AC: `person_breakdown_refused` (AC-09), `period_not_closed` (AC-06), `definitions_missing` (AC-05), `definition_retired` (AC-10), `snapshot_missing` (AC-07), `unmapped_states` (AC-04); the AC-03 mismatch is a defect, not a refusal | [F1 ADR 0007](adr/0007-shared-return-refusals-as-typed-results.md) |
+| Refusal codes | closed list, one per AC: `person_breakdown_refused` (AC-09), `period_not_closed` (AC-06, `compute` and `import`), `definitions_missing` (AC-05), `definition_retired` (AC-10), `snapshot_missing` (AC-07), `unmapped_states` (AC-04), `snapshot_invalid` (AC-12, `import`); the AC-03 mismatch is a defect, not a refusal; usage errors exit 2 with no code | [F1 ADR 0007](adr/0007-shared-return-refusals-as-typed-results.md) |
 | ID strategy | snapshot: team, period and SHA-256 of the canonical form; measurement: unique key of team, period, definition id, version number, version hash, snapshot hash, state-map hash | [F1 ADR 0003](adr/0003-collection-import-a-snapshot-file-as-an-immutable-snapshot.md), [F1 ADR 0008](adr/0008-computation-key-measurements-by-every-input.md) |
 | No value | outcome `value` or `no_finished_passes`; value NULL only with the second; never zero | [F1 ADR 0009](adr/0009-computation-record-no-finished-passes-as-an-outcome.md) |
 | Time and period | stored timestamps in UTC; `Period` `YYYY-MM` closed when the UTC month has ended; a pass counts in the UTC month of its done | [F1 ADR 0006](adr/0006-shared-store-utc-and-close-periods-by-utc-month.md) |
@@ -390,8 +402,8 @@ run-time target; each import adds one snapshot's rows, so the file grows by impo
 | `computation_measurements` | never: team, period, counts, hashes | only here: team id and definition id in the key, in the gitignored local SQLite file |
 | `computation_state_maps` | never | only here: each state map used (tracker state names), kept so a measurement stays traceable after the file is edited; gitignored local SQLite file |
 | Events in memory | never | team id and definition id only, in process; never written or logged |
-| Logs (stderr) | never | never |
-| Terminal reply | never | only here: unmapped state names and the state map shown to the local Lead (PRD §6.1) |
+| Logs (log records on stderr) | never | never: codes, counts and hashes only |
+| Terminal reply (stdout result, stderr `Refused:` / `Defect:` line) | never | only here: identifiers the Lead passed in (team id, definition id), unmapped state names and the state map shown to the local Lead (PRD §6.1); never an issue key |
 | Repo files and test fixtures | never: synthetic teams and issues only | never: synthetic state names only |
 | Private definitions file | none | only here: outside git, read only by Definitions |
 
@@ -424,7 +436,7 @@ Feature ADRs live in `adr/`; repo-wide ones in `docs/adr/` ("repo ADR NNNN").
 - **How verify:** a test scans every output (SPEC acceptance criterion 5) (`tests/test_person_fields.py`)
 
 **QG-3. All-or-nothing**
-- **When:** a run is refused (AC-04, AC-05, AC-06, AC-07, AC-09, AC-10) or fails, including the AC-03 defect.
+- **When:** a run is refused (AC-04, AC-05, AC-06, AC-07, AC-09, AC-10, AC-12) or fails, including the AC-03 defect.
 - **Then:** 0 partial records after a refused or failed run
 - **How verify:** test that every refusal AC leaves the store unchanged (`tests/test_all_or_nothing.py`)
 
@@ -456,9 +468,10 @@ Feature ADRs live in `adr/`; repo-wide ones in `docs/adr/` ("repo ADR NNNN").
   (no Reporting; import errors go to the terminal), `DefinitionVersionPublished` and `DefinitionVersionRetired`
   (the file is read at run time), `ReportingPeriodClosed` (UTC calendar rule instead).
 - `TrackerSnapshotCollected` is published but Computation will not consume it: compute runs on the Lead's
-  request (F1 ADR 0002). bc-map Map and the ARCHITECTURE.md event table need an update (owner: capstone owner).
-- ARCHITECTURE.md Layout and the `shared/__init__.py` docstring still describe `shared` as `Team`, `Period`
-  and event types only (§1 override).
+  request (F1 ADR 0002). bc-map Map and the ARCHITECTURE.md event table now say so (T12, 2026-11-29).
+- ARCHITECTURE.md Layout now names the shared records and `Refusal` (T12); the `shared/__init__.py` docstring
+  still describes `shared` as `Team`, `Period` and event types only (§1 override) and changes with the code
+  that adds `Refusal`.
 - Architecture-map gaps F1 does not fix: the API envelope covers `HTTPException` only; `revert_last()` does
   not re-check the migration name; no MCP surface. F1 does add the missing settings module and connection
   helper in `platform/`.

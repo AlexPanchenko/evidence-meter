@@ -78,7 +78,8 @@ their lifecycle.
 ```mermaid
 flowchart LR
     Trigger([CLI or scheduler]) -- ReportingPeriodClosed --> Collection
-    Collection -- TrackerSnapshotCollected / GitHistoryCollected --> Computation
+    Collection -- GitHistoryCollected --> Computation
+    Collection -. TrackerSnapshotCollected, no listener in F1 .-> Computation
     Definitions -- DefinitionVersionPublished --> Computation
     Computation -- MetricComputed --> Guard[Evidence Guard]
     Definitions -- DefinitionVersionPublished --> Guard
@@ -88,7 +89,9 @@ flowchart LR
     Collection -- CollectionFailed --> Reporting
 ```
 
-Dependency rule: arrows point downstream only. Reporting never calls Computation, Computation never
+The dotted arrow is published but not consumed: in F1 (metric-computation) the Lead runs `compute` on
+request, so Computation does not listen to `TrackerSnapshotCollected` ([F1 ADR 0002](../docs/features/metric-computation/adr/0002-entrypoints-orchestrate-a-run-with-shared-types.md)); the arrow shows where a
+listener would go. Dependency rule: arrows point downstream only. Reporting never calls Computation, Computation never
 reads a tracker, and nothing but Definitions reads the private definitions file.
 
 ## Structure per context

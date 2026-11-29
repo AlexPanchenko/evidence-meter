@@ -2,7 +2,7 @@
 status: Accepted
 owner: "capstone owner"
 reviewers: []
-updated_at: "2026-11-23"
+updated_at: "2026-11-29"
 feature_size: M
 stage: "04-05"
 ticket: "none (capstone F1)"
@@ -18,8 +18,8 @@ ticket: "none (capstone F1)"
 
 ## Context
 
-Six PRD acceptance criteria end in a refusal with a plain reason (AC-04, AC-05, AC-06, AC-07, AC-09,
-AC-10). Refusals come from three contexts and the CLI (SAD §6 flow 2). ARCHITECTURE.md fixes this for
+Seven PRD acceptance criteria end in a refusal with a plain reason (AC-04, AC-05, AC-06, AC-07, AC-09,
+AC-10, AC-12). Refusals come from three contexts and the CLI (SAD §6 flows 2 and 3). ARCHITECTURE.md fixes this for
 Evidence Guard ("a refusal is a `Verdict` with a reason, not an error"); Computation, Collection and
 Definitions refuse before any value exists, so they need their own rule.
 
@@ -48,12 +48,20 @@ refusal visible in a handler's signature, and keeps tracebacks for real defects 
 - Every handler returns a union (value or `Refusal`); callers must check it.
 
 **Neutral**
-- Codes: `person_breakdown_refused` (AC-09), `period_not_closed` (AC-06), `definitions_missing` (AC-05),
-  `definition_retired` (AC-10), `snapshot_missing` (AC-07), `unmapped_states` (AC-04). The AC-03 mismatch is
-  a defect, not a refusal; a malformed definitions file or bad arguments are usage errors.
+- Codes: `person_breakdown_refused` (AC-09), `period_not_closed` (AC-06, `compute` and `import`),
+  `definitions_missing` (AC-05), `definition_retired` (AC-10), `snapshot_missing` (AC-07), `unmapped_states`
+  (AC-04), `snapshot_invalid` (AC-12, `import` only; nothing is written to the database). The AC-03 mismatch
+  is a defect, not a refusal; a malformed definitions file or bad arguments are usage errors (exit 2), not
+  refusals, so they get no code.
+
+## Amendments
+
+- 2026-11-29 (T12, owner): `snapshot_invalid` added for an unreadable or malformed snapshot file (new PRD
+  AC-12); `period_not_closed` now also covers `import` (PRD AC-06), no new code. Closes
+  `contracts/api-sync-report.md` Deferrals 1 and 3.
 
 ## Links
 
-- PRD: [[../PRD.md]] §5 (AC-04..AC-07, AC-09, AC-10), §6
+- PRD: [[../PRD.md]] §5 (AC-04..AC-07, AC-09, AC-10, AC-12), §6
 - SAD: [[../sad.md]] §6, §8
 - Related ADR: [[0002-entrypoints-orchestrate-a-run-with-shared-types]]

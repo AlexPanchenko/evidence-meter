@@ -8,6 +8,22 @@
 **Contract:** [`cli.md`](cli.md); no `openapi.yaml` (surface `cli`, F1 ADR 0001)
 **Rules file:** n/a (non-HTTP surface)
 
+The verdict above is run 3's. Deferrals 1-3 were closed afterwards by owner decision (T12, 2026-11-29,
+section below); no `--reconcile` run has checked those edits yet, so the verdict is not updated here.
+
+## Deferrals closed by owner decision (T12, 2026-11-29; not a reconcile run)
+
+| Deferral | Owner decision | Edits |
+|---|---|---|
+| 1. `snapshot_invalid` | Add a PRD §5 AC and the code to F1 ADR 0007's closed list; nothing is written to the database when it fires | PRD AC-12; F1 ADR 0007 Neutral and Amendments; SAD flow 3 branch, §8 Refusal codes, QG-3, coverage row; cli.md import checks and exit 3 origin |
+| 2. No §6 branch for usage errors | Usage errors exit 2; no new §6 branch. The SAD states this instead | SAD §6 note after flow 2; cli.md exit 2 origin |
+| 3. `import` and a period that is not closed | `import` refuses it with the existing code `period_not_closed`, checked before the file is read; no new code | PRD AC-06 extended to `import`; SAD flow 3 `alt period not closed`, §6 flags, §8 Refusal codes; F1 ADR 0007 Neutral; cli.md import checks |
+
+Also from T12 (the `contract-builder` finding that SAD §8 forbade the private names a refusal reply needs):
+SAD §8 now splits Logging (codes, counts and hashes only) from Terminal replies (may echo identifiers the
+Lead passed in, never a person field or an issue key). Field origin `refusal code snapshot_invalid` (section
+A) now traces to PRD AC-12 and F1 ADR 0007.
+
 ## Reconcile run 3: drift closed
 
 `data-model.md` restored by `git revert` (Fix the source first). `passes counted` traces to
@@ -104,8 +120,8 @@ None (scenario A).
 
 ## D. Deferrals
 
-| What | Why parked | Next step |
-|---|---|---|
-| 1. `snapshot_invalid` refusal for an unreadable or malformed snapshot file | flow 3 shows the branch; no PRD AC and no code in F1 ADR 0007 | add an AC to PRD §5 and the code to F1 ADR 0007 before S9 builds `import` — owner: capstone owner, due: S9 |
-| 2. §6 has no branch for a malformed definitions file or an invalid argument value | sequence gap, both are usage errors (exit 2) | `/sdlc:complete-sequence-diagrams metric-computation --flow refusals` or accept at S9 — owner: capstone owner, due: S9 |
-| 3. Whether `import` refuses a period that is not closed | SAD §6 flags and data-model flags leave it open; no AC | decide with deferral 1 — owner: capstone owner, due: S9 |
+| What | Why parked | Next step | Status |
+|---|---|---|---|
+| 1. `snapshot_invalid` refusal for an unreadable or malformed snapshot file | flow 3 shows the branch; no PRD AC and no code in F1 ADR 0007 | add an AC to PRD §5 and the code to F1 ADR 0007 before S9 builds `import` — owner: capstone owner, due: S9 | Closed 2026-11-29 (T12): PRD AC-12, code in F1 ADR 0007, nothing written to the database |
+| 2. §6 has no branch for a malformed definitions file or an invalid argument value | sequence gap, both are usage errors (exit 2) | `/sdlc:complete-sequence-diagrams metric-computation --flow refusals` or accept at S9 — owner: capstone owner, due: S9 | Closed 2026-11-29 (T12): accepted, exit 2 with no §6 branch, stated in SAD §6 |
+| 3. Whether `import` refuses a period that is not closed | SAD §6 flags and data-model flags leave it open; no AC | decide with deferral 1 — owner: capstone owner, due: S9 | Closed 2026-11-29 (T12): yes, `period_not_closed` (PRD AC-06), no new code |
