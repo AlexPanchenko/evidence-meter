@@ -7,7 +7,7 @@ acs: []
 files_hint: ["docs/skills-draft/sad-builder/scripts/lint_mermaid.py", "docs/skills-draft/sad-builder/scripts/test_lint_mermaid.py"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "done"
 wave: 1
 ---
 

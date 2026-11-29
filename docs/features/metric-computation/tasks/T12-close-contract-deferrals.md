@@ -7,7 +7,7 @@ acs: ["AC-07"]
 files_hint: ["docs/features/metric-computation/PRD.md", "docs/features/metric-computation/adr/0007-shared-return-refusals-as-typed-results.md", "docs/features/metric-computation/sad.md", "ARCHITECTURE.md", "docs/bc-map.md", "docs/features/metric-computation/contracts/"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "review"
 wave: 1
 ---
 
@@ -23,10 +23,10 @@ Owner decisions, then edits: an AC for an unreadable or malformed snapshot file 
 
 ## Definition of Done
 
-- [ ] `api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision
-- [ ] `/sdlc:api-forge metric-computation --reconcile` reports PASS
-- [ ] `make diagrams` renders changed Mermaid (run by the owner)
-- [ ] `make check` passes
+- [x] `api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision
+- [x] `/sdlc:api-forge metric-computation --reconcile` reports PASS
+- [x] `make diagrams` renders changed Mermaid (run by the owner)
+- [x] `make check` passes
 
 ## Notes
 
