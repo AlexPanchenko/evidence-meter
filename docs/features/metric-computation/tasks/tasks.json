@@ -5,7 +5,9 @@
       "id": "T1",
       "title": "Add shared Team, Period, Refusal codes, records and event types",
       "layer": "domain",
-      "deps": [],
+      "deps": [
+        "T12"
+      ],
       "acs": [
         "AC-06",
         "AC-09"
@@ -79,7 +81,7 @@
         "AC-05",
         "AC-10"
       ],
-      "dod": "integration test with a temporary file: absent file \u2192 `definitions_missing`, retired v1 \u2192 `definition_retired` naming v2; malformed file \u2192 usage error, not a refusal; hashes are stable across key order in the file",
+      "dod": "integration test with a temporary file: absent file → `definitions_missing`, retired v1 → `definition_retired` naming v2; malformed file → usage error, not a refusal; hashes are stable across key order in the file",
       "files_hint": [
         "src/evidence_meter/definitions/",
         "tests/test_definitions.py",
@@ -134,7 +136,7 @@
       "acs": [
         "AC-07"
       ],
-      "dod": "integration test: none \u2192 `snapshot_missing`; another team's snapshot is not returned; two imports \u2192 the later one; query uses the latest index (`EXPLAIN QUERY PLAN` asserted)",
+      "dod": "integration test: none → `snapshot_missing`; another team's snapshot is not returned; two imports → the later one; query uses the latest index (`EXPLAIN QUERY PLAN` asserted)",
       "files_hint": [
         "src/evidence_meter/collection/",
         "tests/test_collection_latest.py"
@@ -223,6 +225,30 @@
         "tests/test_offline.py",
         "tests/test_compute_runtime.py",
         "tests/test_cli_smoke.py"
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "Fix lint_mermaid: report ';' inside message text",
+      "layer": "tooling",
+      "deps": [],
+      "acs": [],
+      "dod": "a test that fails first: a `;` inside sequence message text is reported, because Mermaid ends a statement at `;`; the SAD and the plugin-run SAD still pass the lint",
+      "files_hint": [
+        "docs/skills-draft/sad-builder/scripts/lint_mermaid.py",
+        "docs/skills-draft/sad-builder/scripts/test_lint_mermaid.py"
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "Add a task dependency checker",
+      "layer": "tooling",
+      "deps": [],
+      "acs": [],
+      "dod": "reports tasks.json vs task front matter vs tracker.md mismatches in deps, status and files_hint; reports a hidden dependency: task X links or names a file that task Y's files_hint edits, and X does not list Y in deps; a fixture proves it; reports nothing on the current tree",
+      "files_hint": [
+        "tools/check_tasks/check_tasks.py",
+        "tools/check_tasks/test_check_tasks.py"
       ]
     }
   ]

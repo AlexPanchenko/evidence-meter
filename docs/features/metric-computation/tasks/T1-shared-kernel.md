@@ -2,13 +2,13 @@
 id: T1
 title: "Add shared Team, Period, Refusal codes, records and event types"
 layer: "domain"
-deps: []
+deps: ["T12"]
 acs: ["AC-06", "AC-09"]
 files_hint: ["src/evidence_meter/shared/", "tests/test_shared.py"]
 owner: "capstone owner"
 estimate: "M"
 status: "todo"
-wave: 1
+wave: 2
 ---
 
 # T1 — Add shared Team, Period, Refusal codes, records and event types

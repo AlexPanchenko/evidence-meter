@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/entrypoints/cli.py", "src/evidence_meter/entryp
 owner: "capstone owner"
 estimate: "S"
 status: "todo"
-wave: 3
+wave: 4
 ---
 
 # T9 — Add the import command and the in-process event dispatcher

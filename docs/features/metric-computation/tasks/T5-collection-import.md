@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/collection/", "tests/test_collection_import.py"
 owner: "capstone owner"
 estimate: "L"
 status: "todo"
-wave: 2
+wave: 3
 ---
 
 # T5 — Import a snapshot file into immutable collection tables
