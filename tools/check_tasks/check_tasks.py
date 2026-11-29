@@ -13,7 +13,8 @@ Hidden dependency: task X links to (Markdown link, resolved relative to X's file
 X's deps. A files_hint entry ending in "/" is a folder and covers every path under it. Prose is
 never a match: "ADR 0007" in a sentence is not a path. A reference to one of X's own files is
 skipped. By default a transitive dep satisfies the rule, because it already orders Y before X;
---direct checks the deps list only.
+--direct checks the deps list only. A task with status "done" is not checked: it cannot wait
+for work added after it.
 
 Usage: python tools/check_tasks/check_tasks.py <tasks-dir> [--root <repo-root>] [--direct]
 Exit: 0 no findings, 1 findings, 2 usage error.

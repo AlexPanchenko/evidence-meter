@@ -179,7 +179,11 @@ def test_link_to_a_file_another_task_edits_without_dep_is_hidden(tmp_path):
 def test_done_task_is_not_checked_for_hidden_dependencies(tmp_path):
     # A finished task cannot wait for work added later, so its links are not findings.
     tasks = tasks_with(
-        T3={"deps": [], "status": "done", "body": "Follows [the decision](../adr/0001-demo-decision.md)."}
+        T3={
+            "deps": [],
+            "status": "done",
+            "body": "Follows [the decision](../adr/0001-demo-decision.md).",
+        }
     )
     assert check(build_tree(tmp_path, tasks), root=tmp_path) == []
 
