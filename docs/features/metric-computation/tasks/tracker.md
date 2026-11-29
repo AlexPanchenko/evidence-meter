@@ -5,7 +5,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status |
 |---|---|---|---|---|---|---|
-| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12 | todo |
+| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12, T15 | todo |
 | [T2](T2-platform-config-db.md) | Add platform config and one-transaction database helper | infra | capstone owner | S | — | done |
 | [T12](T12-close-contract-deferrals.md) | Close the contract deferrals and the SAD doc debt | docs | capstone owner | S | — | done |
 | [T3](T3-computation-domain.md) | Implement passes, median and cycle-time outcome in computation domain | domain | capstone owner | L | T1 | todo |
@@ -19,5 +19,6 @@
 | [T11](T11-nfr-suite.md) | Add the NFR suite: all-or-nothing, person scan, offline, run time, smoke | tests | capstone owner | M | T10 | todo |
 | [T13](T13-lint-mermaid-semicolon.md) | Fix lint_mermaid: report ';' inside message text | tooling | capstone owner | S | — | done |
 | [T14](T14-check-tasks.md) | Add a task dependency checker | tooling | capstone owner | S | — | done |
+| [T15](T15-fix-audit-doc-refs.md) | Fix the 34 cross-document references from the 2026-11-29 audit | docs | capstone owner | M | — | todo |
 
-**Total:** 14 tasks, ~7 person-days.
+**Total:** 15 tasks, ~7.5 person-days.

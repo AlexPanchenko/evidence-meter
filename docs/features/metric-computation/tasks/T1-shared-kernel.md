@@ -2,7 +2,7 @@
 id: T1
 title: "Add shared Team, Period, Refusal codes, records and event types"
 layer: "domain"
-deps: ["T12"]
+deps: ["T12", "T15"]
 acs: ["AC-06", "AC-09"]
 files_hint: ["src/evidence_meter/shared/", "tests/test_shared.py"]
 owner: "capstone owner"

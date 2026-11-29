@@ -13,7 +13,8 @@ Hidden dependency: task X links to (Markdown link, resolved relative to X's file
 X's deps. A files_hint entry ending in "/" is a folder and covers every path under it. Prose is
 never a match: "ADR 0007" in a sentence is not a path. A reference to one of X's own files is
 skipped. By default a transitive dep satisfies the rule, because it already orders Y before X;
---direct checks the deps list only.
+--direct checks the deps list only. A task with status "done" is not checked: it cannot wait
+for work added after it.
 
 Usage: python tools/check_tasks/check_tasks.py <tasks-dir> [--root <repo-root>] [--direct]
 Exit: 0 no findings, 1 findings, 2 usage error.
@@ -298,6 +299,8 @@ def hidden_dependencies(tasks: dict[str, Task], root: Path, direct: bool) -> lis
     known = sorted(set(_repo_paths(root)) | {h for hs in hints.values() for h in hs})
     findings: list[Finding] = []
     for task_id, task in tasks.items():
+        if str(task.fields.get("status", "")) == "done":
+            continue  # a finished task cannot wait for work added later
         allowed = set(deps[task_id]) if direct else _closure(task_id, deps)
         by_named: dict[str, list[str]] = {}
         for named, path in find_references(task, root, known):

@@ -176,6 +176,18 @@ def test_link_to_a_file_another_task_edits_without_dep_is_hidden(tmp_path):
     assert f"{FEATURE}/adr/0001-demo-decision.md" in message
 
 
+def test_done_task_is_not_checked_for_hidden_dependencies(tmp_path):
+    # A finished task cannot wait for work added later, so its links are not findings.
+    tasks = tasks_with(
+        T3={
+            "deps": [],
+            "status": "done",
+            "body": "Follows [the decision](../adr/0001-demo-decision.md).",
+        }
+    )
+    assert check(build_tree(tmp_path, tasks), root=tmp_path) == []
+
+
 def test_link_with_dep_listed_is_not_hidden(tmp_path):
     # T2 links the ADR that T1 edits and lists T1 in deps.
     assert check(build_tree(tmp_path, BASE_TASKS), root=tmp_path) == []
