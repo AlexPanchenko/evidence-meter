@@ -23,10 +23,10 @@ Owner decisions, then edits: an AC for an unreadable or malformed snapshot file 
 
 ## Definition of Done
 
-- [ ] `api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision
-- [ ] `/sdlc:api-forge metric-computation --reconcile` reports PASS
+- [x] `api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision
+- [x] `/sdlc:api-forge metric-computation --reconcile` reports PASS
 - [ ] `make diagrams` renders changed Mermaid (run by the owner)
-- [ ] `make check` passes
+- [x] `make check` passes
 
 ## Notes
 
