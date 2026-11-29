@@ -5,8 +5,8 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status |
 |---|---|---|---|---|---|---|
-| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | — | todo |
-| [T2](T2-platform-config-db.md) | Add platform config and one-transaction database helper | infra | capstone owner | S | — | todo |
+| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12 | todo |
+| [T2](T2-platform-config-db.md) | Add platform config and one-transaction database helper | infra | capstone owner | S | — | done |
 | [T12](T12-close-contract-deferrals.md) | Close the contract deferrals and the SAD doc debt | docs | capstone owner | S | — | todo |
 | [T3](T3-computation-domain.md) | Implement passes, median and cycle-time outcome in computation domain | domain | capstone owner | L | T1 | todo |
 | [T4](T4-definitions-reader.md) | Read definitions file: versions, retirement, state maps, hashes | app | capstone owner | M | T1, T2 | todo |
@@ -17,5 +17,7 @@
 | [T9](T9-cli-import.md) | Add the import command and the in-process event dispatcher | ports | capstone owner | S | T5 | todo |
 | [T10](T10-cli-compute.md) | Add the compute command with ordered checks and replies | ports | capstone owner | L | T4, T6, T8, T9 | todo |
 | [T11](T11-nfr-suite.md) | Add the NFR suite: all-or-nothing, person scan, offline, run time, smoke | tests | capstone owner | M | T10 | todo |
+| [T13](T13-lint-mermaid-semicolon.md) | Fix lint_mermaid: report ';' inside message text | tooling | capstone owner | S | — | todo |
+| [T14](T14-check-tasks.md) | Add a task dependency checker | tooling | capstone owner | S | — | todo |
 
-**Total:** 12 tasks, ~6.5 person-days.
+**Total:** 14 tasks, ~7 person-days.

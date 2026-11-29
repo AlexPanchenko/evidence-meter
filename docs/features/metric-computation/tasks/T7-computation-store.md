@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/computation/infra/", "tests/test_computation_st
 owner: "capstone owner"
 estimate: "M"
 status: "todo"
-wave: 2
+wave: 3
 ---
 
 # T7 — Store measurements and state maps by measurement key

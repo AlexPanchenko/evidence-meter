@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/computation/domain/", "tests/test_cycle_time.py
 owner: "capstone owner"
 estimate: "L"
 status: "todo"
-wave: 2
+wave: 3
 ---
 
 # T3 — Implement passes, median and cycle-time outcome in computation domain

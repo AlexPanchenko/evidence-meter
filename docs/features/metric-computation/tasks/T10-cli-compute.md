@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/entrypoints/cli.py", "tests/test_cli_compute.py
 owner: "capstone owner"
 estimate: "L"
 status: "todo"
-wave: 4
+wave: 5
 ---
 
 # T10 — Add the compute command with ordered checks and replies

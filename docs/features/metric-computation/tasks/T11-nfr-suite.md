@@ -8,7 +8,7 @@ files_hint: ["tests/test_all_or_nothing.py", "tests/test_person_fields.py", "tes
 owner: "capstone owner"
 estimate: "M"
 status: "todo"
-wave: 5
+wave: 6
 ---
 
 # T11 — Add the NFR suite: all-or-nothing, person scan, offline, run time, smoke

@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/collection/", "tests/test_collection_latest.py"
 owner: "capstone owner"
 estimate: "S"
 status: "todo"
-wave: 3
+wave: 4
 ---
 
 # T6 — Serve the latest snapshot for a team and period

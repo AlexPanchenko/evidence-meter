@@ -7,7 +7,7 @@ acs: []
 files_hint: ["src/evidence_meter/platform/config.py", "src/evidence_meter/platform/db.py", "tests/test_platform.py"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "done"
 wave: 1
 ---
 
@@ -23,10 +23,10 @@ SAD §5 touch list and §8 Configuration and Transactions; [data-model flags](..
 
 ## Definition of Done
 
-- [ ] integration test: a transition for a missing snapshot is rejected (foreign keys on)
-- [ ] integration test: an error inside the transaction leaves the database unchanged
-- [ ] config test reads both variables and the default path without reading the real file
-- [ ] `make check` passes
+- [x] integration test: a transition for a missing snapshot is rejected (foreign keys on)
+- [x] integration test: an error inside the transaction leaves the database unchanged
+- [x] config test reads both variables and the default path without reading the real file
+- [x] `make check` passes
 
 ## Notes
 

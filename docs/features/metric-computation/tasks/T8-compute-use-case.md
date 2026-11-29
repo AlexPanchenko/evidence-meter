@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/computation/app/", "tests/test_compute_use_case
 owner: "capstone owner"
 estimate: "M"
 status: "todo"
-wave: 3
+wave: 4
 ---
 
 # T8 — Compute use case: coverage, key lookup, match or defect, record

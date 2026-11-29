@@ -19,27 +19,32 @@ Waves are columns; arrows are `deps` (the same DAG as [tasks.json](./tasks.json)
 ```mermaid
 flowchart LR
     subgraph W1["Wave 1"]
-        T1
         T2
         T12
+        T13
+        T14
     end
     subgraph W2["Wave 2"]
+        T1
+    end
+    subgraph W3["Wave 3"]
         T3
         T4
         T5
         T7
     end
-    subgraph W3["Wave 3"]
+    subgraph W4["Wave 4"]
         T6
         T8
         T9
     end
-    subgraph W4["Wave 4"]
+    subgraph W5["Wave 5"]
         T10
     end
-    subgraph W5["Wave 5"]
+    subgraph W6["Wave 6"]
         T11
     end
+    T12 --> T1
     T1 --> T3
     T1 --> T4
     T2 --> T4
@@ -65,7 +70,7 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](./task
 
 | # | Task | Layer | Blocked by | DoD (first item) |
 |---|---|---|---|---|
-| T1 | Add shared Team, Period, Refusal codes, records and event types | domain | — | unit tests: `Period.is_closed` is false at the last second of the month and true at the fi |
+| T1 | Add shared Team, Period, Refusal codes, records and event types | domain | T12 | unit tests: `Period.is_closed` is false at the last second of the month and true at the fi |
 | T2 | Add platform config and one-transaction database helper | infra | — | integration test: a transition for a missing snapshot is rejected (foreign keys on) |
 | T12 | Close the contract deferrals and the SAD doc debt | docs | — | `api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision |
 | T3 | Implement passes, median and cycle-time outcome in computation domain | domain | T1 | unit tests for every AC-01, AC-01b, AC-02, AC-04, AC-08 row of the [test plan](../test-pla |
@@ -77,6 +82,8 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](./task
 | T9 | Add the import command and the in-process event dispatcher | ports | T5 | e2e in process: new, identical and invalid files give the contract's replies and exit code |
 | T10 | Add the compute command with ordered checks and replies | ports | T4, T6, T8, T9 | e2e in process for every AC-01..AC-11 row (AC-10b included) of the [test plan](../test-plan.md) marked e2e |
 | T11 | Add the NFR suite: all-or-nothing, person scan, offline, run time, smoke | tests | T10 | all five suites pass in `make check` |
+| T13 | Fix lint_mermaid: report ';' inside message text | tooling | — | a test that fails first: a `;` inside sequence message text is reported, because Mermaid e |
+| T14 | Add a task dependency checker | tooling | — | reports tasks.json vs task front matter vs tracker.md mismatches in deps, status and files |
 
 Lanes `implement-tasks` will serialize by overlapping `files_hint`: T5 → T6 (`collection/`), T9 → T10 (`cli.py`).
 

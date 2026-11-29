@@ -8,7 +8,7 @@ files_hint: ["src/evidence_meter/definitions/", "tests/test_definitions.py", "te
 owner: "capstone owner"
 estimate: "M"
 status: "todo"
-wave: 2
+wave: 3
 ---
 
 # T4 — Read definitions file: versions, retirement, state maps, hashes
