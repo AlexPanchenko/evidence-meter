@@ -10,7 +10,7 @@ Today: !`date +%F`
 Markdown files in docs/ with line counts (past audit reports and this draft folder are left out, so the
 audit does not audit itself):
 
-!`find docs -name '*.md' -not -path 'docs/audits/*' -not -path 'docs/commands-draft/*' | sort | xargs wc -l`
+!`find docs -name '*.md' -not -path 'docs/audits/*' | sort | xargs wc -l`
 
 Steps:
 1. Call the Workflow tool with `name: "audit-doc-refs"` and `args` as a JSON object (not a string):
