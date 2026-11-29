@@ -7,7 +7,7 @@ acs: []
 files_hint: ["tools/check_tasks/check_tasks.py", "tools/check_tasks/test_check_tasks.py"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "done"
 wave: 1
 ---
 

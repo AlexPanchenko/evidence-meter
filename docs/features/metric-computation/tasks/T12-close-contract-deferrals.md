@@ -7,7 +7,7 @@ acs: ["AC-07"]
 files_hint: ["docs/features/metric-computation/PRD.md", "docs/features/metric-computation/adr/0007-shared-return-refusals-as-typed-results.md", "docs/features/metric-computation/sad.md", "ARCHITECTURE.md", "docs/bc-map.md", "docs/features/metric-computation/contracts/"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "review"
 wave: 1
 ---
 
