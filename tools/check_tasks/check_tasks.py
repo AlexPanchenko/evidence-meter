@@ -298,6 +298,8 @@ def hidden_dependencies(tasks: dict[str, Task], root: Path, direct: bool) -> lis
     known = sorted(set(_repo_paths(root)) | {h for hs in hints.values() for h in hs})
     findings: list[Finding] = []
     for task_id, task in tasks.items():
+        if str(task.fields.get("status", "")) == "done":
+            continue  # a finished task cannot wait for work added later
         allowed = set(deps[task_id]) if direct else _closure(task_id, deps)
         by_named: dict[str, list[str]] = {}
         for named, path in find_references(task, root, known):
