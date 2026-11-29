@@ -2,7 +2,7 @@
 status: Draft
 owner: "capstone owner"
 reviewers: []
-updated_at: "2026-11-24"
+updated_at: "2026-11-29"
 feature_size: M
 ---
 
@@ -14,8 +14,9 @@ Derived by `/sdlc:api-forge` (scenario A) from [PRD](../PRD.md) §4-§5, [sad.md
 Every command maps to a §4 user story; every exit code maps to an `alt` branch. Field origins and the drift
 check are in [api-sync-report.md](api-sync-report.md).
 
-All example values are synthetic. Team ids, definition ids, state names and issue keys from a real
-definitions file are shown only in the local Lead's terminal, never in logs (SAD §8 privacy ledger).
+All example values are synthetic. Team ids, definition ids and state names from a real definitions file
+appear only in the local Lead's terminal replies, never in logs; issue keys and person fields appear in
+neither (SAD §8 Logging, Terminal replies and privacy ledger).
 
 ## Global flags
 
@@ -32,18 +33,19 @@ No `--output` format flag: no PRD criterion or flow asks for machine-readable ou
 |---|---|---|---|
 | 0 | success | Measurement recorded, or matches the earlier one; snapshot stored, or identical to a stored one | flow 1 `alt no measurement` / `else same key, same value`; flow 3 `alt no snapshot with this hash` / `else same hash` |
 | 1 | unexpected error | Unhandled error; traceback on stderr, nothing recorded (one transaction) | SAD §8 Transactions |
-| 2 | usage error | Bad arguments (argparse), or a malformed definitions file | F1 ADR 0007 ("usage errors") |
-| 3 | refusal | Nothing computed or stored; the refusal code on stderr says why | flow 2 every branch; flow 3 `alt file unreadable` |
+| 2 | usage error | Bad arguments (argparse, for example `--period 2026-13`), or a malformed definitions file; nothing recorded, no refusal code | F1 ADR 0007 ("usage errors"); SAD §6 note after flow 2 (no §6 branch, owner decision T12) |
+| 3 | refusal | Nothing computed or stored; the refusal code on stderr says why | flow 2 every branch; flow 3 `alt period not closed`, `alt file unreadable, not JSON or not the snapshot shape` |
 | 4 | reproducibility defect | Same measurement key, different value or inputs; nothing shown, nothing recorded | flow 1 `else same key, different value or inputs`; PRD AC-03 |
 
 Refusal codes (closed list, F1 ADR 0007): `person_breakdown_refused`, `period_not_closed`,
-`definitions_missing`, `definition_retired`, `snapshot_missing`, `unmapped_states`, plus the proposal
-`snapshot_invalid` (not yet in the ADR; see the report's Deferrals). Codes are bare snake_case, not
-`module.error_name`: deviation by F1 ADR 0007.
+`definitions_missing`, `definition_retired`, `snapshot_missing`, `unmapped_states`, `snapshot_invalid`
+(PRD AC-12, added to the ADR by owner decision T12). Codes are bare snake_case, not `module.error_name`:
+deviation by F1 ADR 0007.
 
 ## Command: `evidence-meter import`
 
-Store one team's snapshot file for one closed period (SAD flow 3; precondition of AC-07, US-04).
+Store one team's snapshot file for one closed period (SAD flow 3; precondition of AC-07, US-04; refusals
+AC-06, AC-12).
 
 ### Usage
 
@@ -74,11 +76,25 @@ snapshot: <sha256>
 Snapshot for team-alpha, 2026-10 is identical to the stored one (<sha256>); nothing stored.
 ```
 
+### Checks, in order, all before the first write (SAD flow 3)
+
+| # | Check | Refusal code (exit 3) | Reply on stderr | Origin |
+|---|---|---|---|---|
+| 1 | period not closed (UTC month), checked before the file is read | `period_not_closed` | the period must be closed first | AC-06, flow 3 `alt period not closed` |
+| 2 | file unreadable, not JSON or not the snapshot shape | `snapshot_invalid` | the file is unreadable or not a snapshot; nothing stored | AC-12, flow 3 `alt file unreadable, not JSON or not the snapshot shape` |
+
 ### Error output (exit 3, stderr)
+
+```
+Refused: period_not_closed: the period must be closed first; nothing stored.
+```
 
 ```
 Refused: snapshot_invalid: the file is unreadable or not a snapshot; nothing stored.
 ```
+
+Neither reply names an issue key or a person field; nothing is written to the database and no event is
+dispatched.
 
 `TrackerSnapshotCollected` is dispatched after a new snapshot only, never on the identical case.
 

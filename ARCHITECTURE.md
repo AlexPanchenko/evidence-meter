@@ -9,7 +9,7 @@ is [docs/architecture-map.md](docs/architecture-map.md); boundaries, events and 
 | Path | What lives there |
 |---|---|
 | `src/evidence_meter/<context>/` | One context: `collection`, `definitions`, `computation`, `evidence_guard`, `reporting` |
-| `src/evidence_meter/shared/` | Shared kernel: `Team`, `Period`, event types; no context logic |
+| `src/evidence_meter/shared/` | Shared kernel: `Team`, `Period`, event types, `Refusal` with its code list, plain records passed between contexts ([F1 ADR 0002](docs/features/metric-computation/adr/0002-entrypoints-orchestrate-a-run-with-shared-types.md)); data only, no context logic |
 | `src/evidence_meter/platform/` | Technical helpers: configuration from env, SQLite access, migration runner |
 | `src/evidence_meter/entrypoints/` | `cli.py` (argparse) and `api.py` (FastAPI): the only place that wires contexts |
 | `migrations/` | `NNNN_<name>.up.sql` and `.down.sql`, applied by `make migrate` |
@@ -41,7 +41,8 @@ Structure inside a context: Computation is `domain/` → `app/` → `infra/`; th
 | Event | Published by | Listened to by |
 |---|---|---|
 | `ReportingPeriodClosed` | external trigger (CLI or scheduler) | Collection |
-| `TrackerSnapshotCollected`, `GitHistoryCollected` | Collection | Computation |
+| `TrackerSnapshotCollected` | Collection (`import`) | nobody yet: compute runs on the Lead's request ([F1 ADR 0002](docs/features/metric-computation/adr/0002-entrypoints-orchestrate-a-run-with-shared-types.md)) |
+| `GitHistoryCollected` | Collection | Computation |
 | `CollectionFailed` | Collection | Reporting |
 | `DefinitionVersionPublished`, `DefinitionVersionRetired` | Definitions | Computation, Evidence Guard |
 | `MetricComputed` | Computation | Evidence Guard |
