@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12 | todo |
 | [T2](T2-platform-config-db.md) | Add platform config and one-transaction database helper | infra | capstone owner | S | — | done |
-| [T12](T12-close-contract-deferrals.md) | Close the contract deferrals and the SAD doc debt | docs | capstone owner | S | — | review |
+| [T12](T12-close-contract-deferrals.md) | Close the contract deferrals and the SAD doc debt | docs | capstone owner | S | — | done |
 | [T3](T3-computation-domain.md) | Implement passes, median and cycle-time outcome in computation domain | domain | capstone owner | L | T1 | todo |
 | [T4](T4-definitions-reader.md) | Read definitions file: versions, retirement, state maps, hashes | app | capstone owner | M | T1, T2 | todo |
 | [T5](T5-collection-import.md) | Import a snapshot file into immutable collection tables | app | capstone owner | L | T1, T2, T12 | todo |
