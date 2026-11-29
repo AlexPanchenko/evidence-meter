@@ -45,7 +45,8 @@
         "docs/features/metric-computation/adr/0007-shared-return-refusals-as-typed-results.md",
         "docs/features/metric-computation/sad.md",
         "ARCHITECTURE.md",
-        "docs/bc-map.md"
+        "docs/bc-map.md",
+        "docs/features/metric-computation/contracts/"
       ]
     },
     {
@@ -233,7 +234,7 @@
       "layer": "tooling",
       "deps": [],
       "acs": [],
-      "dod": "a test that fails first: a `;` inside sequence message text is reported, because Mermaid ends a statement at `;`; the SAD and the plugin-run SAD still pass the lint",
+      "dod": "a test that fails first: a `;` inside sequence message text is reported, because Mermaid ends a statement at `;`; the SAD and the plugin-run SAD still pass the lint; after integration, the fixed lint passes on both SADs as merged with T12",
       "files_hint": [
         "docs/skills-draft/sad-builder/scripts/lint_mermaid.py",
         "docs/skills-draft/sad-builder/scripts/test_lint_mermaid.py"
@@ -245,7 +246,7 @@
       "layer": "tooling",
       "deps": [],
       "acs": [],
-      "dod": "reports tasks.json vs task front matter vs tracker.md mismatches in deps, status and files_hint; reports a hidden dependency: task X links or names a file that task Y's files_hint edits, and X does not list Y in deps; a fixture proves it; reports nothing on the current tree",
+      "dod": "reports tasks.json vs task front matter vs tracker.md mismatches in deps, status and files_hint; reports a hidden dependency: task X links to or names by path a file that task Y's files_hint edits, and X does not list Y in deps; the rule matches links and paths, not prose; a fixture proves it; a real finding on the current tree is reported, not fixed, by the executor",
       "files_hint": [
         "tools/check_tasks/check_tasks.py",
         "tools/check_tasks/test_check_tasks.py"
