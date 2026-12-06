@@ -40,7 +40,7 @@ listed at the end. It reads no file from the plugin.
   `<sha256>`. No organisation, project key, tracker state or metric code from a real definitions file.
 - Codes are the feature's closed list, in the ADR's form (bare snake_case), not `module.error_name`. A new
   code the flows need is a **proposal** row and a Deferral until the ADR lists it.
-- Every commit passes `make check` and follows AGENTS.md "Commits".
+- Every commit passes `make check` and follows the commit rules in AGENTS.md ("Git").
 
 ## Protocol
 
@@ -108,7 +108,7 @@ earlier Deferral is closed or carried forward by name.
 
 ### 11. Self-check, commit, handoff
 Run `python3 -I scripts/check_contract.py docs/features/<slug>/contracts` → exit 0. Propose one commit per
-run (`[<lesson>] <slug> contract via contract-builder`). Hand off: PASS or PASS (with deferrals) →
+run (`[<lesson-id>] docs(<slug>): add the contract via contract-builder`). Hand off: PASS or PASS (with deferrals) →
 `/sdlc:break-tasks <slug>`; FAIL → the source to fix, then `--reconcile`.
 
 ## What changed against the plugin's api-forge

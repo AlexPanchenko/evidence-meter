@@ -57,6 +57,7 @@ version, state map and inputs, or a plain refusal; nothing per person, nothing p
 | AC-05 | a missing definitions file is refused | e2e | refusal exit class; message names the missing file; store unchanged |
 | AC-06 period not closed | a period is closed only after its UTC month ends | unit | last second of the month: open; first second of the next: closed |
 | AC-06 | an open period is refused before any read | e2e | refusal exit class; "close the period first"; store unchanged |
+| AC-06 | `import` of an open period is refused before the file is read | e2e | refusal exit class; "close the period first"; the file is not read; store unchanged |
 | AC-07 no snapshot | the latest snapshot lookup finds none for team and period | integration | no snapshot returned for an empty store or another team's snapshot |
 | AC-07 | a missing snapshot is refused with "import first", never zero | e2e | refusal exit class; the reply names import for the team and period; no value |
 | AC-08 reopened work | a reopen starts a new pass, counted in the month of its own done | unit | golden issue done 2026-09, reopened and done 2026-10: one pass in each month, the second from the reopen |
@@ -67,13 +68,14 @@ version, state map and inputs, or a plain refusal; nothing per person, nothing p
 | AC-10 | a retired version leaves old measurements untouched | e2e | refusal exit class; version 2 named; version 1 rows unchanged and still name version 1 |
 | AC-10b re-run with a retired version | a re-run with a retired version is refused, not confirmed | e2e | with a recorded version 1 measurement and version 1 retired: refusal exit class, version 2 named, no "matches" reply, the row unchanged |
 | AC-11 several refusals | the first refusal in the fixed order wins | e2e | parametrised over pairs (person + open period, open period + no snapshot, retired + no snapshot, no snapshot + unmapped states): only the earlier reason is shown; store unchanged |
+| AC-12 snapshot file invalid | an unreadable or malformed snapshot file is refused and nothing is stored | e2e | `snapshot_invalid` refusal exit class; store unchanged |
 
-Coverage: 13/13 ACs, 38 tests, at least 1 per AC (AC-10b and AC-11 one each, the rest 2 or more); every error and authorization AC has its own rows.
+Coverage: 14/14 ACs, 40 tests, at least 1 per AC (AC-10b, AC-11 and AC-12 one each, the rest 2 or more); every error and authorization AC has its own rows.
 
 ## Edge cases / error paths
 
 - Identical snapshot imported twice → nothing stored the second time, no event, success.
-- Snapshot file unreadable or not a snapshot → refused as an invalid snapshot, nothing stored (proposal, see the contract report Deferrals).
+- Snapshot file unreadable or not a snapshot → refused as an invalid snapshot, nothing stored (AC-12).
 - Person fields in a snapshot file → dropped at import; no stored column, reply or log line carries them.
 - Malformed definitions file → usage error class, nothing recorded.
 - Period not in `YYYY-MM` form, or `--version 0` → usage error class.
@@ -94,7 +96,7 @@ Coverage: 13/13 ACs, 38 tests, at least 1 per AC (AC-10b and AC-11 one each, the
 - Reproducibility: covered by AC-03 rows over the golden data.
 - Offline: compute runs with network access blocked → it finishes with no network attempt (integration).
 - Per-person data: covered by the AC-09 contract row (stdout, stderr, stored rows, logs).
-- All-or-nothing: one parametrised e2e walks every refusal (AC-04..AC-07, AC-09, AC-10, AC-10b, AC-11) and the AC-03 defect → the store is byte-identical before and after each.
+- All-or-nothing: one parametrised e2e walks every refusal (AC-04..AC-07, AC-09, AC-10, AC-10b, AC-11, AC-12) and the AC-03 defect → the store is byte-identical before and after each.
 
 ## CI placement
 

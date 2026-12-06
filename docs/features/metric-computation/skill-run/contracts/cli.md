@@ -30,8 +30,7 @@ Derived from PRD §4-§5, sad.md §6 and §8, data-model.md and the refusal ADR
 | 4 | defect | a re-run with the same key gave a different outcome or value; no value shown, nothing recorded | AC-03, flow 1 `else same key, different value` |
 
 Refusal codes (closed list, F1 ADR 0007): `person_breakdown_refused`, `period_not_closed`,
-`definitions_missing`, `definition_retired`, `snapshot_missing`, `unmapped_states`. Proposals not yet in the
-ADR: `snapshot_invalid` (Deferral, see the report).
+`definitions_missing`, `definition_retired`, `snapshot_missing`, `unmapped_states`, `snapshot_invalid` (AC-12, `import` only).
 
 The refusal or defect line on stderr is the terminal reply to the local Lead, not a log record; no log record
 carries a team id, a definition id, a state name or an issue key (SAD §8 Logging; see report, flag F6).
@@ -55,14 +54,15 @@ evidence-meter import <snapshot-file> --team <team> --period <YYYY-MM>
 | `--team` | yes | text, team id | | `collection_snapshots.team`; owner decision (given in the brief) |
 | `--period` | yes | `YYYY-MM` (UTC month) | | `collection_snapshots.period`, F1 ADR 0006; owner decision (given in the brief) |
 
-A period that is not closed yet is accepted at import (report flag F5); `compute` refuses it (AC-06).
+A period that is not closed yet is refused at import with `period_not_closed` (AC-06), before the file is read,
+as `compute` refuses it.
 
 ### Checks, in order, all before the first write
 
 | # | Check | Refusal code (exit 3) | Reply on stderr | Origin |
 |---|---|---|---|---|
 | 1 | arguments parse; `--period` matches `YYYY-MM` | none, exit 2 | argparse usage line | class scheme, column format |
-| 2 | file readable and in the snapshot shape | `snapshot_invalid` (proposal) | `Refused: snapshot_invalid: the snapshot file cannot be read or is not a snapshot; nothing stored` | flow 3 `alt file unreadable or not the snapshot shape`; owner decision (given in the brief) |
+| 2 | file readable and in the snapshot shape | `snapshot_invalid` (AC-12) | `Refused: snapshot_invalid: the snapshot file cannot be read or is not a snapshot; nothing stored` | flow 3 `alt file unreadable or not the snapshot shape`; owner decision (given in the brief) |
 | 3 | same team, period and hash already stored | none, exit 0 | (stdout) identical, nothing stored | flow 3 `else same team, period and hash` |
 
 Person fields in the file are dropped before the hash and never stored, shown or logged (F1 ADR 0004).

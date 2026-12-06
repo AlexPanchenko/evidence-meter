@@ -35,8 +35,8 @@ Run time (5,000 issues) and Offline (0 network calls) get §10 scenarios too; th
 
 **Decision overrides** (critic resolution):
 - `shared` carries more than `Team`, `Period` and event types — overridden, rationale: F1 ADR 0002 passes plain
-  records (snapshot, definition version, state map) and `Refusal` with its code list between contexts through
-  `entrypoints/`; they hold data only, no context logic. ARCHITECTURE.md Layout and the `shared/__init__.py`
+  records (`Team`, `Period`, snapshot and definition records) between contexts through `entrypoints/`, and
+  F1 ADR 0007 puts `Refusal` with its code list in `shared`; they hold data only, no context logic. ARCHITECTURE.md Layout and the `shared/__init__.py`
   docstring need the same wording (§11).
 
 **Stakeholders.**
@@ -148,7 +148,7 @@ measurement in `infra/`. No context imports another; records cross the boundary 
 | Definitions | `handler/` lookup, `service/` validation and hashing of version and state map, `repo/` TOML reader | none | none in F1 (§11 debt) |
 | Computation | `domain/` passes, median, cycle-time formula, period rule; `app/` compute use case; `infra/` measurement store | `computation_measurements`, `computation_state_maps` | publishes `MetricComputed` |
 | `entrypoints` | `cli.py` `import` and `compute`; in-process dispatcher | — | dispatches both events (no listener yet) |
-| `migrations/` | `0002_collection_snapshots`, `0003_computation_measurements` (columns: `generate-data-model`) | — | — |
+| `migrations/` | `0002_create_collection_snapshots`, `0003_create_computation_measurements` (columns: `generate-data-model`) | — | — |
 | Evidence Guard, Reporting, API, web | not touched | — | — |
 
 **Internal decomposition:**
@@ -381,7 +381,7 @@ run-time target; each import adds one snapshot's rows, so the file grows by impo
 | Logging | log records (stderr): refusal codes, counts and hashes only; never a person field, a tracker state name, a team id, a definition id or an issue key | here |
 | Terminal replies | the result on stdout and the `Refused:` or `Defect:` line on stderr, for the local Lead only: may echo identifiers the Lead passed in (team id, period, definition id, version) and the state names and state map AC-02 and AC-04 show; never a person field, never an issue key | here (owner, T12), PRD §6.1 |
 | Authentication | none: CLI only, no data-serving surface; OIDC arrives with the first one (repo ADR 0004) | [F1 ADR 0001](adr/0001-entrypoints-serve-f1-through-the-cli-only.md) |
-| Capability rule | Team-level only; `--by` accepts `team` or `person`, and `person` is refused (`person_breakdown_refused`) before any I/O; `--version N` names a definition version (default: the current one, AC-10) | AGENTS.md, PRD AC-09 |
+| Capability rule | Team-level only; `--by` accepts `team` or `person`, and `person` is refused (`person_breakdown_refused`) before any I/O; `--version N` names a definition version (default: the current one, AC-01; a retired one is refused, AC-10) | AGENTS.md, PRD AC-09 |
 | Refusal codes | closed list, one per AC: `person_breakdown_refused` (AC-09), `period_not_closed` (AC-06, `compute` and `import`), `definitions_missing` (AC-05), `definition_retired` (AC-10), `snapshot_missing` (AC-07), `unmapped_states` (AC-04), `snapshot_invalid` (AC-12, `import`); the AC-03 mismatch is a defect, not a refusal; usage errors exit 2 with no code | [F1 ADR 0007](adr/0007-shared-return-refusals-as-typed-results.md) |
 | ID strategy | snapshot: team, period and SHA-256 of the canonical form; measurement: unique key of team, period, definition id, version number, version hash, snapshot hash, state-map hash | [F1 ADR 0003](adr/0003-collection-import-a-snapshot-file-as-an-immutable-snapshot.md), [F1 ADR 0008](adr/0008-computation-key-measurements-by-every-input.md) |
 | No value | outcome `value` or `no_finished_passes`; value NULL only with the second; never zero | [F1 ADR 0009](adr/0009-computation-record-no-finished-passes-as-an-outcome.md) |
@@ -460,7 +460,7 @@ Feature ADRs live in `adr/`; repo-wide ones in `docs/adr/` ("repo ADR NNNN").
 | R3. The JSON snapshot shape may not fit a real tracker's history (F1 ADR 0003) | Medium | Tracker adapters map into the same `collection_*` tables; golden data stays on the JSON shape | capstone owner |
 | R4. Several measurements per team and period; "current" is a read rule (F1 ADR 0008) | Medium | Evidence Guard and Reporting adopt one rule: latest snapshot, current version and state map | capstone owner |
 | R5. Real tracker state names in the local SQLite file and terminal (§8 privacy ledger) | Medium | `var/` gitignored; never logged; QG-2 test covers logs | capstone owner |
-| Open question (PRD §7 KPI 3): where are refused-run counts kept to measure "share of runs refused for unmapped states", given AC-04 records nothing? | Open question | Resolve before F1 release, at `/sdlc:break-tasks`; until then KPI 3 has no data | capstone owner |
+| Open question (PRD §7 KPI 3): where are refused-run counts kept to measure "share of runs refused for unmapped states", given AC-04 records nothing? | Open question | Deferred to a later feature (PRD §8, owner decision 2026-11-24); F1 does not measure it, so KPI 3 has no data | capstone owner |
 | R6. The 10 s target for 5,000 issues is unproven | Low | QG-4 timed test from the first formula commit | capstone owner |
 
 **Accepted debt:**

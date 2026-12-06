@@ -326,7 +326,8 @@ SQLite file holds this comfortably, so no scaling threshold is set in F1. Revisi
 | [0007](adr/0007-return-refusals-as-typed-results-with-stable-codes.md) | Return refusals as typed results with stable codes | Accepted | §8 |
 | [0008](adr/0008-use-utc-calendar-months-for-periods.md) | Use UTC calendar months for periods | Accepted | §8 |
 
-ADR files live under `docs/features/metric-computation/adr/NNNN-<title>.md`. Repository-wide decisions
+ADR files of this superseded run live under `docs/features/metric-computation/plugin-run/adr/NNNN-<title>.md`;
+the canonical F1 set is in `docs/features/metric-computation/adr/`. Repository-wide decisions
 (stack, modular monolith, SQLite, deferred sign-in) are in [docs/adr/](../../../adr/).
 
 ## 10. Quality requirements

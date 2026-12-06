@@ -16,7 +16,7 @@ ticket: "none (capstone F1)"
 
 ## Context
 
-F1 has seven ways a run stops with a reason: definitions file missing (AC-05), version retired (AC-10), snapshot missing (AC-07), unmapped states (AC-04), period not closed (AC-06), person breakdown (AC-09) and a re-run that differs (AC-03). They arise in Definitions, Collection, Computation and the CLI. bc-map treats a refusal as a result, not an error, and the API envelope already uses `{"error": {"code", "message"}}`.
+In this superseded plugin run, F1 had seven ways a run stops with a reason: definitions file missing (AC-05), version retired (AC-10), snapshot missing (AC-07), unmapped states (AC-04), period not closed (AC-06), person breakdown (AC-09) and a re-run that differs (AC-03). The canonical PRD has since added AC-12 (`snapshot_invalid`) and extended AC-06 to `import`; the canonical closed list is in [F1 ADR 0007](../../adr/0007-shared-return-refusals-as-typed-results.md). They arise in Definitions, Collection, Computation and the CLI. bc-map treats a refusal as a result, not an error, and the API envelope already uses `{"error": {"code", "message"}}`.
 
 ## Decision drivers
 

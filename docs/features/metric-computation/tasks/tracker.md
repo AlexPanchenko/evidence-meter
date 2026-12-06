@@ -19,6 +19,6 @@
 | [T11](T11-nfr-suite.md) | Add the NFR suite: all-or-nothing, person scan, offline, run time, smoke | tests | capstone owner | M | T10 | todo |
 | [T13](T13-lint-mermaid-semicolon.md) | Fix lint_mermaid: report ';' inside message text | tooling | capstone owner | S | — | done |
 | [T14](T14-check-tasks.md) | Add a task dependency checker | tooling | capstone owner | S | — | done |
-| [T15](T15-fix-audit-doc-refs.md) | Fix the 34 cross-document references from the 2026-11-29 audit | docs | capstone owner | M | — | todo |
+| [T15](T15-fix-audit-doc-refs.md) | Fix the 34 cross-document references from the 2026-11-29 audit | docs | capstone owner | M | — | done |
 
 **Total:** 15 tasks, ~7.5 person-days.

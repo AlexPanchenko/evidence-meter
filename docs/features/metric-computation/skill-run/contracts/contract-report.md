@@ -77,8 +77,8 @@ placeholder `<flag>` rows were replaced, not kept. No idempotency key, retry or 
 
 1. Command ↔ data-model *(core)* — ✓ `import` writes `collection_snapshots`, `collection_issue_transitions`;
    `compute` reads `collection_*` and writes `computation_measurements`, `computation_state_maps`.
-2. Refusal code ↔ ADR closed list *(core)* — ✓ the six codes in cli.md equal the `Codes:` line parsed from
-   `adr/0007-shared-return-refusals-as-typed-results.md`; `snapshot_invalid` is a proposal and a Deferral.
+2. Refusal code ↔ ADR closed list *(core)* — ✓ the seven codes in cli.md equal the `Codes:` line parsed from
+   `adr/0007-shared-return-refusals-as-typed-results.md`; `snapshot_invalid` was a proposal until T12 added it.
 3. Constraint ↔ column *(core)* — ✓ `--period` `YYYY-MM` ↔ `period TEXT` (F1 ADR 0006); `--version` integer ↔
    `definition_version INTEGER`; `outcome` ↔ CHECK (`value`, `no_finished_passes`); `value` absent only with
    `no_finished_passes` ↔ CHECK; `--team` text ↔ `team TEXT`.

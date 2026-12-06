@@ -186,7 +186,7 @@ Traceability:
 
 - **Data classification:** internal — the snapshot holds a team's tracker history.
 - **Personal data touched:** the snapshot may carry assignees and authors; F1 reads states and timestamps only and outputs no field per person.
-- **AuthZ/AuthN impact:** no sign-in; F1 runs locally (ADR 0004). The one capability rule is "results are team-level only" (AC-09).
+- **AuthZ/AuthN impact:** no sign-in; F1 runs locally (repo ADR 0004, `docs/adr/0004-auth-oidc-deferred.md`). The one capability rule is "results are team-level only" (AC-09).
 - **Abuse cases:**
   - Breakdown by person requested: refused, nothing recorded (AC-09).
   - A team of one or two people: its team value is effectively one person's value; handled by Evidence Guard (§8).
@@ -203,7 +203,7 @@ Traceability:
 ## 8. Open questions
 
 - [x] How does F1 get a closed snapshot before Collection exists? Resolved: the Lead imports a snapshot file, stored as an immutable snapshot (F1 ADR 0003). — owner: capstone owner, closed: S7
-- [x] Does F1 offer the value through the local API, which would make it the first data-serving feature and bring sign-in (ADR 0004)? Resolved: command line only (F1 ADR 0001). — owner: capstone owner, closed: S7
+- [x] Does F1 offer the value through the local API, which would make it the first data-serving feature and bring sign-in (repo ADR 0004)? Resolved: command line only (F1 ADR 0001). — owner: capstone owner, closed: S7
 - [ ] From what team size is a team value effectively personal? Default now: no limit in F1. — owner: capstone owner, due: Evidence Guard feature PRD
 - [ ] What is the by-hand baseline for one team and period? Default now: "hours", estimated. — owner: capstone owner, due: 2026-11-30
 - [ ] Where are refused runs counted for KPI 3, given that a refused run records nothing? Default now: not measured in F1. — owner: capstone owner, due: the Evidence Guard or Reporting feature PRD

@@ -170,6 +170,7 @@ rows (`team-alpha`, `PRJ-DEMO-1`, state names such as `Open`, `Doing`, `Done`), 
 
 - `platform/db.py` must run `PRAGMA foreign_keys = ON` per connection: without it SQLite accepted a
   transition for a missing snapshot (checked on a scratch database).
-- SAD §5 names the migrations `0002_collection_snapshots` and `0003_computation_measurements`; the files
-  add the verb (`0002_create_...`) per the rules file.
-- Open: whether `import` refuses a snapshot of a period that is not closed (SAD §6 flags). No schema impact.
+- SAD §5 names the migrations with the verb as the files do (`0002_create_collection_snapshots`,
+  `0003_create_computation_measurements`), per the rules file.
+- Closed (owner, T12): `import` refuses a snapshot of a period that is not closed, before it reads the file
+  (SAD §6 flags, PRD AC-06). No schema impact.

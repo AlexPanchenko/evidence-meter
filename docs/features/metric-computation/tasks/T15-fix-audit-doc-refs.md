@@ -7,7 +7,7 @@ acs: []
 files_hint: ["docs/features/metric-computation/CONTEXT.md", "docs/features/metric-computation/PRD.md", "docs/features/metric-computation/adr/0007-shared-return-refusals-as-typed-results.md", "docs/features/metric-computation/data-model.md", "docs/features/metric-computation/plugin-run/adr/0007-return-refusals-as-typed-results-with-stable-codes.md", "docs/features/metric-computation/plugin-run/sad.md", "docs/features/metric-computation/sad.md", "docs/features/metric-computation/skill-run/contracts/cli.md", "docs/features/metric-computation/skill-run/contracts/contract-report.md", "docs/features/metric-computation/skill-run/data-model.md", "docs/features/metric-computation/tasks/T10-cli-compute.md", "docs/features/metric-computation/tasks/T11-nfr-suite.md", "docs/features/metric-computation/tasks/T12-close-contract-deferrals.md", "docs/features/metric-computation/tasks/T3-computation-domain.md", "docs/features/metric-computation/tasks/T9-cli-import.md", "docs/features/metric-computation/tasks/_epic.md", "docs/features/metric-computation/test-plan.md", "docs/idea-brief.md", "docs/skills-draft/brief-builder/references/repo-patterns.md", "docs/skills-draft/brief-builder/templates/idea-brief.md", "docs/skills-draft/contract-builder/README.md", "docs/skills-draft/contract-builder/SKILL.md", "docs/skills-draft/data-model-builder/SKILL.md", "docs/skills-draft/prd-builder/references/repo-patterns.md"]
 owner: "capstone owner"
 estimate: "M"
-status: "todo"
+status: "done"
 wave: 1
 ---
 

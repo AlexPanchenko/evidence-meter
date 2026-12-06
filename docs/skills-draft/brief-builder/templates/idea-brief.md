@@ -24,7 +24,7 @@ feasibility_state: proposed | confirmed
 # Idea Brief — <feature name>
 
 ## 1. Raw idea
-<1 paragraph verbatim from user, phase 1>
+<1 paragraph verbatim from user, step 2>
 
 ## 2. Problem
 <1-3 sentences, facts/numbers>

@@ -3,7 +3,7 @@ id: T10
 title: "Add the compute command with ordered checks and replies"
 layer: "ports"
 deps: ["T4", "T6", "T8", "T9"]
-acs: ["AC-01", "AC-02", "AC-05", "AC-06", "AC-07", "AC-09", "AC-10", "AC-10b", "AC-11"]
+acs: ["AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-09", "AC-10", "AC-10b", "AC-11"]
 files_hint: ["src/evidence_meter/entrypoints/cli.py", "tests/test_cli_compute.py"]
 owner: "capstone owner"
 estimate: "L"

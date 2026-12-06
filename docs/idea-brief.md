@@ -162,7 +162,7 @@ names that version and its inputs, refuses a value on thin data, and keeps every
 
 ## 12. Feasibility — Claude proposed, owner confirmed
 - [☑] **Tech**: the modular-monolith scaffold, migration runner and dependency-rule test exist (S5); F1 has
-  a full spec package (PRD, SAD with 9 ADRs, data model, CLI contract, test plan, 12 tasks).
+  a full spec package (PRD, SAD with 9 ADRs, data model, CLI contract, test plan, task list in `tasks/tracker.md`).
 - [☑] **Skills**: the scaffold and spec package were built with the same language and toolchain.
 - [☐] **Time**: five contexts in about five part-time weeks is tight; the F1 slice (one metric, CLI) fits,
   the full chain to a published page is the risk.

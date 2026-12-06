@@ -208,8 +208,8 @@ Run from the repo root with a temp live folder holding only `0001_init.*` (`L=$(
   9. `value` is REAL in the unit the definition version's formula returns; the schema does not fix it.
   10. The outcome list is enforced by the ADR 0009 CHECK; adding an outcome is a table rebuild (contract
       template), as ADR 0009 says.
-- Open questions: does `import` refuse a snapshot of a period that is not closed yet (SAD §6 flag)? It does
-  not change the schema. The unit of `value` for cycle time (assumption 9) belongs to the definition.
+- Closed since this run (T12): `import` refuses a snapshot of a period that is not closed yet (SAD §6 flag,
+  PRD AC-06); it does not change the schema. Open question: the unit of `value` for cycle time (assumption 9) belongs to the definition.
 - Flags for the build: `platform/db.py` must run `PRAGMA foreign_keys = ON` (the runner does not); app sets
   every timestamp in UTC with `Z`; insert snapshot + transitions, and state map + measurement, each in one
   transaction; the app computes hashes, the DB never does.
