@@ -17,7 +17,7 @@
     {"row": "R13", "file": "docs/features/metric-computation/skill-run/contracts/contract-report.md", "absent": ["the six codes in cli.md equal the `Codes:` line"]},
     {"row": "R14", "file": "docs/features/metric-computation/skill-run/data-model.md", "absent": ["Open questions: does `import` refuse a snapshot of a period that is not closed yet"]},
     {"row": "R15", "file": "docs/features/metric-computation/tasks/T10-cli-compute.md", "absent": ["acs: [\"AC-01\", \"AC-02\", \"AC-05\", \"AC-06\", \"AC-07\", \"AC-09\", \"AC-10\", \"AC-10b\", \"AC-11\"]"]},
-    {"row": "R16", "file": "docs/features/metric-computation/tasks/T11-nfr-suite.md", "present": ["tests/test_compute_reproducibility.py"]},
+    {"row": "R16", "file": "docs/features/metric-computation/tasks/T11-nfr-suite.md", "present_re": ["files_hint: \\[[^\\]]*tests/test_compute_reproducibility\\.py"]},
     {"row": "R17", "file": "docs/features/metric-computation/tasks/T12-close-contract-deferrals.md", "absent": ["acs: [\"AC-07\"]"]},
     {"row": "R18", "file": "docs/features/metric-computation/tasks/T3-computation-domain.md", "absent": ["unit tests for every AC-01, AC-01b, AC-02, AC-04, AC-08 row"]},
     {"row": "R19", "file": "docs/features/metric-computation/tasks/T9-cli-import.md", "absent": ["acs: [\"AC-07\"]"]},
