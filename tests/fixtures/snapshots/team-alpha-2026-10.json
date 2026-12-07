@@ -1,0 +1,25 @@
+{
+  "issues": [
+    {
+      "key": "PRJ-DEMO-1",
+      "summary": "Demo work item one",
+      "assignee": "person-ada-demo",
+      "reporter": "person-bo-demo",
+      "transitions": [
+        {"from": null, "to": "Open", "at": "2026-09-28T08:00:00Z", "author": "person-bo-demo"},
+        {"from": "Open", "to": "Doing", "at": "2026-10-01T09:00:00Z", "author": "person-ada-demo"},
+        {"from": "Doing", "to": "Done", "at": "2026-10-03T21:00:00Z", "author": "person-ada-demo"}
+      ]
+    },
+    {
+      "key": "PRJ-DEMO-2",
+      "summary": "Demo work item two",
+      "assignee": "person-cy-demo",
+      "reporter": "person-bo-demo",
+      "transitions": [
+        {"from": null, "to": "Open", "at": "2026-10-05T10:00:00Z", "author": "person-bo-demo"},
+        {"from": "Open", "to": "Doing", "at": "2026-10-06T12:30:00Z", "author": "person-cy-demo"}
+      ]
+    }
+  ]
+}
