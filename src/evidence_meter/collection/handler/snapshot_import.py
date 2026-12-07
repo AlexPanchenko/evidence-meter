@@ -20,10 +20,13 @@ A file that is unreadable, not JSON or not the snapshot shape gives `Refusal("sn
 and writes nothing.
 """
 
+import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
+from evidence_meter.collection.repo.snapshot_store import store
+from evidence_meter.collection.service.snapshot import SnapshotInvalid, parse
 from evidence_meter.shared.period import Period
 from evidence_meter.shared.refusal import Refusal
 from evidence_meter.shared.team import Team
@@ -48,4 +51,18 @@ def import_snapshot(
 
     `now` is the injected clock; it becomes `imported_at` (UTC, `Z`) of a new snapshot.
     """
-    raise NotImplementedError
+    try:
+        document = json.loads(file.read_text())
+        snapshot = parse(document)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, SnapshotInvalid) as error:
+        reason = str(error) if isinstance(error, SnapshotInvalid) else type(error).__name__
+        return Refusal("snapshot_invalid", f"snapshot file is not valid: {reason}")
+    stored = store(
+        db,
+        team.id,
+        period.value,
+        snapshot.snapshot_hash,
+        now.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        [(t.issue_key, t.from_state, t.to_state, t.at) for t in snapshot.transitions],
+    )
+    return ImportResult(snapshot.snapshot_hash, snapshot.issues, len(snapshot.transitions), stored)
