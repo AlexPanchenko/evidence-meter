@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from evidence_meter.collection.repo import snapshot_file, snapshot_store
+from evidence_meter.collection.repo import snapshot_store
+from evidence_meter.collection.repo.snapshot_file import SnapshotFileError, read
 from evidence_meter.collection.service.snapshot import canonicalize, utc_text
 from evidence_meter.platform.db import transaction
 from evidence_meter.shared.period import Period
@@ -29,7 +30,7 @@ class ImportResult:
 
 
 def import_snapshot(
-    db: Path, snapshot_file_path: Path, team: Team, period: Period, now: datetime
+    db: Path, snapshot_file: Path, team: Team, period: Period, now: datetime
 ) -> ImportResult | Refusal:
     """Store the file's allowed fields as a new snapshot in one transaction, or say it is identical.
 
@@ -37,8 +38,8 @@ def import_snapshot(
     writes nothing. `now` is the import time, from the caller's clock.
     """
     try:
-        snapshot = canonicalize(snapshot_file.read(snapshot_file_path))
-    except snapshot_file.SnapshotFileError:
+        snapshot = canonicalize(read(snapshot_file))
+    except SnapshotFileError:
         return Refusal(
             "snapshot_invalid", "the file is unreadable or not a snapshot; nothing stored"
         )
