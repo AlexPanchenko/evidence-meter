@@ -3,6 +3,7 @@
 The path comes from the caller (`platform.config`); this module never picks a default location.
 """
 
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -19,4 +20,10 @@ def read(path: Path) -> dict[str, Any] | None:
 
     Raises `DefinitionsFileInvalid` when the file is not valid TOML.
     """
-    raise NotImplementedError
+    try:
+        with path.open("rb") as handle:
+            return tomllib.load(handle)
+    except FileNotFoundError:
+        return None
+    except tomllib.TOMLDecodeError as error:
+        raise DefinitionsFileInvalid(f"{path} is not valid TOML: {error}") from error

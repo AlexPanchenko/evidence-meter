@@ -6,8 +6,8 @@ for a retired version; raises `DefinitionsFileInvalid` (a usage error) for a mal
 
 from pathlib import Path
 
-from evidence_meter.definitions.repo.toml_file import DefinitionsFileInvalid
-from evidence_meter.definitions.service.catalogue import ResolvedDefinition
+from evidence_meter.definitions.repo.toml_file import DefinitionsFileInvalid, read
+from evidence_meter.definitions.service.catalogue import ResolvedDefinition, resolve
 from evidence_meter.shared.refusal import Refusal
 from evidence_meter.shared.team import Team
 
@@ -21,4 +21,7 @@ def lookup(
 
     `version=None` asks for the current version: the highest one that is not retired.
     """
-    raise NotImplementedError
+    document = read(path)
+    if document is None:
+        return Refusal("definitions_missing", f"definitions file not found: {path}")
+    return resolve(document, definition_id, team, version)
