@@ -34,22 +34,17 @@ def get_definition(
         return Refusal("definitions_missing", "the definitions file is missing, nothing recorded")
     catalogue = build(data, definition_id, team.id)
     current = catalogue.current()
+    if current is None:
+        return Refusal("definition_retired", "every version of the definition is retired")
     chosen = current if version is None else catalogue.named(version)
-    if chosen is None or chosen.retired:
-        return _retired(chosen, current)
+    if chosen.retired:
+        return Refusal(
+            "definition_retired",
+            f"use version {current.version}; version {chosen.version} measurements unchanged",
+            details={"current_version": str(current.version)},
+        )
     return Definition(
         version=chosen,
         state_map_hash=catalogue.state_map_hash,
         canonical_map=catalogue.canonical_map,
-    )
-
-
-def _retired(chosen: DefinitionVersion | None, current: DefinitionVersion | None) -> Refusal:
-    if current is None:
-        return Refusal("definition_retired", "every version of the definition is retired")
-    retired = f"version {chosen.version} measurements unchanged" if chosen else ""
-    return Refusal(
-        "definition_retired",
-        f"use version {current.version}; {retired}".rstrip("; "),
-        details={"current_version": str(current.version)},
     )
