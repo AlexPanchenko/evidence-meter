@@ -1,0 +1,21 @@
+# Synthetic definitions file for tests (T4). Every name is invented.
+# Version 1 of cycle-time is retired; version 2 is the current one.
+
+[definitions.cycle-time.versions.1]
+formula = "cycle_time_hours"
+inputs = ["transitions"]
+minimum_data = 1
+retired = true
+
+[definitions.cycle-time.versions.2]
+formula = "cycle_time_hours"
+inputs = ["transitions"]
+minimum_data = 3
+retired = false
+
+# One state map per team: tracker state -> started, done or excluded.
+[state_maps.team-alpha]
+Open = "excluded"
+Doing = "started"
+Done = "done"
+Duplicate = "excluded"
