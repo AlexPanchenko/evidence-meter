@@ -35,9 +35,7 @@ def resolve(
     """
     versions = _versions(document, definition_id)
     entries = _state_map(document, team)
-    current = max(
-        (number for number, table in versions.items() if not table["retired"]), default=None
-    )
+    current = _current_version(versions)
     chosen = current if version is None else version
     if chosen is None or chosen not in versions:
         raise DefinitionsFileInvalid(f"definition {definition_id!r} has no version {chosen}")
@@ -78,6 +76,11 @@ def _versions(document: dict[str, Any], definition_id: str) -> dict[int, dict[st
             )
         versions[int(key)] = table
     return versions
+
+
+def _current_version(versions: dict[int, dict[str, Any]]) -> int | None:
+    """The highest version that is not retired, or None when every version is retired."""
+    return max((number for number, table in versions.items() if not table["retired"]), default=None)
 
 
 def _state_map(document: dict[str, Any], team: Team) -> dict[str, str]:
