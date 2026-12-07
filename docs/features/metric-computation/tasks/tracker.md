@@ -5,7 +5,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status |
 |---|---|---|---|---|---|---|
-| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12, T15 | todo |
+| [T1](T1-shared-kernel.md) | Add shared Team, Period, Refusal codes, records and event types | domain | capstone owner | M | T12, T15 | done |
 | [T2](T2-platform-config-db.md) | Add platform config and one-transaction database helper | infra | capstone owner | S | — | done |
 | [T12](T12-close-contract-deferrals.md) | Close the contract deferrals and the SAD doc debt | docs | capstone owner | S | — | done |
 | [T3](T3-computation-domain.md) | Implement passes, median and cycle-time outcome in computation domain | domain | capstone owner | L | T1 | todo |

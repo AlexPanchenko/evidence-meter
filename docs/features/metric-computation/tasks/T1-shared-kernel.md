@@ -7,7 +7,7 @@ acs: ["AC-06", "AC-09"]
 files_hint: ["src/evidence_meter/shared/", "tests/test_shared.py"]
 owner: "capstone owner"
 estimate: "M"
-status: "todo"
+status: "done"
 wave: 2
 ---
 
@@ -23,10 +23,10 @@ Contexts pass plain records through `entrypoints/` ([F1 ADR 0002](../adr/0002-en
 
 ## Definition of Done
 
-- [ ] unit tests: `Period.is_closed` is false at the last second of the month and true at the first second of the next (UTC); a malformed period is rejected
-- [ ] the refusal code list equals F1 ADR 0007's list, checked by a test that parses the ADR
-- [ ] `tests/test_architecture.py` passes: `shared` imports no context
-- [ ] `make check` passes
+- [x] unit tests: `Period.is_closed` is false at the last second of the month and true at the first second of the next (UTC); a malformed period is rejected
+- [x] the refusal code list equals F1 ADR 0007's list, checked by a test that parses the ADR
+- [x] `tests/test_architecture.py` passes: `shared` imports no context
+- [x] `make check` passes
 
 ## Notes
 
