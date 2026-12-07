@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "key": "PRJ-DEMO-2",
+      "summary": "Invented task two",
+      "assignee": "Person Alpha-One",
+      "reporter": "person.beta-two@example.invalid",
+      "transitions": [
+        {"from": null, "to": "Open", "at": "2026-10-02T08:00:00Z", "author": "Person Gamma-Three"},
+        {"from": "Open", "to": "In Progress", "at": "2026-10-05T10:00:00+02:00", "author": "Person Alpha-One"},
+        {"from": "In Progress", "to": "Done", "at": "2026-10-09T16:30:00Z", "author": "Person Alpha-One"}
+      ]
+    },
+    {
+      "key": "PRJ-DEMO-1",
+      "assignee": "Person Delta-Four",
+      "transitions": [
+        {"from": null, "to": "Open", "at": "2026-09-28T12:00:00Z"},
+        {"from": "Open", "to": "In Progress", "at": "2026-10-01T09:00:00Z", "author": "Person Delta-Four"},
+        {"from": "In Progress", "to": "Won't Do", "at": "2026-10-03T11:15:00Z", "author": "Person Delta-Four"}
+      ]
+    }
+  ]
+}
