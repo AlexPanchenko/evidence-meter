@@ -7,7 +7,7 @@ acs: ["AC-05", "AC-10"]
 files_hint: ["src/evidence_meter/definitions/", "tests/test_definitions.py", "tests/fixtures/definitions.toml"]
 owner: "capstone owner"
 estimate: "M"
-status: "todo"
+status: "done"
 wave: 3
 ---
 
@@ -23,10 +23,10 @@ wave: 3
 
 ## Definition of Done
 
-- [ ] integration test with a temporary file: absent file → `definitions_missing`, retired v1 → `definition_retired` naming v2
-- [ ] malformed file → usage error, not a refusal
-- [ ] hashes are stable across key order in the file
-- [ ] `make check` passes
+- [x] integration test with a temporary file: absent file → `definitions_missing`, retired v1 → `definition_retired` naming v2
+- [x] malformed file → usage error, not a refusal
+- [x] hashes are stable across key order in the file
+- [x] `make check` passes
 
 ## Notes
 

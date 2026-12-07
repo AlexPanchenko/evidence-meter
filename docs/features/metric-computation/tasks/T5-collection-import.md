@@ -7,7 +7,7 @@ acs: ["AC-07"]
 files_hint: ["src/evidence_meter/collection/", "tests/test_collection_import.py", "tests/fixtures/snapshots/"]
 owner: "capstone owner"
 estimate: "L"
-status: "todo"
+status: "done"
 wave: 3
 ---
 
@@ -23,10 +23,10 @@ Allow-list (issue key, from state, to state, UTC timestamp), canonical form and 
 
 ## Definition of Done
 
-- [ ] integration test: person fields in the file never reach a table
-- [ ] identical re-import stores nothing; a different file is a new snapshot
-- [ ] hash unchanged by key order and whitespace in the file
-- [ ] `make check` passes
+- [x] integration test: person fields in the file never reach a table
+- [x] identical re-import stores nothing; a different file is a new snapshot
+- [x] hash unchanged by key order and whitespace in the file
+- [x] `make check` passes
 
 ## Notes
 
