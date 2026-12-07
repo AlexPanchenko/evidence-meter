@@ -54,9 +54,10 @@ def import_snapshot(
     try:
         document = json.loads(file.read_text())
         snapshot = parse(document)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, SnapshotInvalid) as error:
-        reason = str(error) if isinstance(error, SnapshotInvalid) else type(error).__name__
-        return Refusal("snapshot_invalid", f"snapshot file is not valid: {reason}")
+    except SnapshotInvalid as error:
+        return _invalid(str(error))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        return _invalid(type(error).__name__)
     stored = store(
         db,
         team.id,
@@ -66,3 +67,7 @@ def import_snapshot(
         [(t.issue_key, t.from_state, t.to_state, t.at) for t in snapshot.transitions],
     )
     return ImportResult(snapshot.snapshot_hash, snapshot.issues, len(snapshot.transitions), stored)
+
+
+def _invalid(reason: str) -> Refusal:
+    return Refusal("snapshot_invalid", f"snapshot file is not valid: {reason}")
