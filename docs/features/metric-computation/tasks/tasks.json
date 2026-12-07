@@ -134,7 +134,8 @@
       "title": "Serve the latest snapshot for a team and period",
       "layer": "infra",
       "deps": [
-        "T5"
+        "T5",
+        "T16"
       ],
       "acs": [
         "AC-07"
@@ -291,6 +292,26 @@
         "docs/skills-draft/contract-builder/SKILL.md",
         "docs/skills-draft/data-model-builder/SKILL.md",
         "docs/skills-draft/prd-builder/references/repo-patterns.md"
+      ]
+    },
+    {
+      "id": "T16",
+      "title": "Harden the definitions and snapshot readers at their input edges",
+      "layer": "app",
+      "deps": [
+        "T4",
+        "T5"
+      ],
+      "acs": [
+        "AC-05",
+        "AC-07"
+      ],
+      "dod": "one test per input-edge item (deep JSON, repeated issue key, empty from state, fixed timestamp precision, definition_id key in a version table, unknown definition or version), red before the fix and green after; tests unchanged after red; make check passes",
+      "files_hint": [
+        "src/evidence_meter/definitions/",
+        "src/evidence_meter/collection/",
+        "tests/test_definitions.py",
+        "tests/test_collection_import.py"
       ]
     }
   ]
