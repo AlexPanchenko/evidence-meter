@@ -1,0 +1,14 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": { "headless": true },
+    "contextOptions": {
+      "viewport": { "width": 800, "height": 600 },
+      "deviceScaleFactor": 1,
+      "colorScheme": "light",
+      "locale": "en-US",
+      "timezoneId": "UTC"
+    }
+  },
+  "outputDir": "var/ui-check/playwright"
+}
