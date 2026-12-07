@@ -31,9 +31,9 @@ What I added or removed, and where it paid off:
 1. I added a checks-in-order table for every command, and exit-code classes instead of one code per branch.
    The biggest gain is in the error replies: the import command got its own ordered checks, and the order
    is something a test can verify.
-2. The privacy point (drift check 6) found something the plugin run missed. SAD §8 says stderr never
-   carries a team id or state name, but AC-02, AC-04 and AC-07 need those in the Lead's terminal reply.
-   That is now an item in task T12.
+2. The privacy point (drift check 6) found something the plugin run missed. SAD §8 said stderr never
+   carried a team id or state name, but AC-02, AC-04 and AC-07 need those in the Lead's terminal reply.
+   Task T12 (done) split the SAD §8 logging row into logs and terminal replies.
 3. I removed the HTTP defaults that F1 cannot use: BearerAuth, `/api/v1`, Idempotency-Key and cursor
    pagination. Pagination therefore brings no gain here; it stays in the HTTP template for the first route
    that serves data.

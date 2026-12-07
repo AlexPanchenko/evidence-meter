@@ -5,19 +5,19 @@ critic what this repository considers a leak.
 
 ## Contexts, their words and their states
 
-From `docs/bc-map.md`. A term in an AC must come from the feature's `CONTEXT.md` or this table.
+From `docs/bc-map.md`, except the Measurement rule (F1 ADR 0008) and the PageState rule (`SPEC.md`, AC 6). A term in an AC must come from the feature's `CONTEXT.md` or this table.
 
 | Context | Owns | State words |
 |---|---|---|
 | Collection | Source, Snapshot, Issue, IssueState, Commit | IssueState (tracker workflow state); Snapshot is immutable once collected |
 | Definitions | MetricDefinition, DefinitionVersion, Formula, MinimumData | DefinitionVersion: published → retired (`DefinitionVersionPublished`, `DefinitionVersionRetired`); a retired version produces no new values, old values keep naming it |
-| Computation | Measurement, Input, FormulaId | Measurement is recorded once per team, period and definition version; a repeat with the same inputs matches it |
+| Computation | Measurement, Input, FormulaId | Measurement is recorded once per measurement key (team, period, definition version, input hashes); a repeat with the same inputs matches it |
 | Evidence Guard | Verdict, RefusalReason, Coverage, Threshold | Verdict: accepted or refused with a reason (`ValueAccepted`, `ValueRefused`) |
 | Reporting | MonthlyPage, PageState, Review, Publication | PageState: drafted → reviewed → published; only a reviewed page can be published |
 
 `Team` and `Period` are shared identifiers. Event flow: `ReportingPeriodClosed` → Collection →
-`TrackerSnapshotCollected` / `GitHistoryCollected` → Computation → `MetricComputed` → Evidence Guard →
-`ValueAccepted` / `ValueRefused` → Reporting; `CollectionFailed` → Reporting.
+`GitHistoryCollected` → Computation → `MetricComputed` → Evidence Guard →
+`ValueAccepted` / `ValueRefused` → Reporting; `CollectionFailed` → Reporting. `TrackerSnapshotCollected` has no listener in F1.
 
 ## Refusal is a Verdict, not an error
 

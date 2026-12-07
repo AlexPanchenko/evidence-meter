@@ -40,9 +40,7 @@ goes there first. Here only what each refusal means to the Lead:
 - `definition_retired` — the named definition version is retired; the current version is named instead.
 - `snapshot_missing` — no snapshot was collected for the team and period; collect first, never read as zero.
 - `unmapped_states` — the team uses tracker states its state map does not cover; the Lead extends the map.
-
-Proposed, not yet in the ADR: `snapshot_invalid` (a snapshot file that cannot be read), see
-[contracts/api-sync-report.md](contracts/api-sync-report.md) Deferrals.
+- `snapshot_invalid` — the snapshot file cannot be read or is not a snapshot; `import` stores nothing (PRD AC-12).
 
 ## Org-filter invariant
 

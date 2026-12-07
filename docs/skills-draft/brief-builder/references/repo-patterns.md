@@ -25,8 +25,8 @@ why" is a product behaviour to design, not a failure to hide. API errors use one
 `{"error": {"code", "message"}}`, with snake_case codes; a brief never names codes, the PRD does.
 
 ## Contexts talk through events
-`ReportingPeriodClosed` → Collection → `TrackerSnapshotCollected` / `GitHistoryCollected` → Computation →
-`MetricComputed` → Evidence Guard → `ValueAccepted` / `ValueRefused` → Reporting. A feature that needs one
+`ReportingPeriodClosed` → Collection → `GitHistoryCollected` → Computation →
+`MetricComputed` → Evidence Guard → `ValueAccepted` / `ValueRefused` → Reporting (`TrackerSnapshotCollected` has no listener in F1). A feature that needs one
 context to call another is a boundary question, so it goes to §15, not into an approach.
 
 ## Words banned in a brief here (stack, from ADR 0001 and 0003)

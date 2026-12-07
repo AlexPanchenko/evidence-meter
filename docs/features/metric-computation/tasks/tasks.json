@@ -38,7 +38,8 @@
       "layer": "docs",
       "deps": [],
       "acs": [
-        "AC-07"
+        "AC-06",
+        "AC-12"
       ],
       "dod": "`api-sync-report.md` Deferrals 1-3 are closed or carry an owner decision; `/sdlc:api-forge metric-computation --reconcile` reports PASS; `make diagrams` renders changed Mermaid (run by the owner)",
       "files_hint": [
@@ -171,7 +172,9 @@
         "T5"
       ],
       "acs": [
-        "AC-07"
+        "AC-06",
+        "AC-07",
+        "AC-12"
       ],
       "dod": "e2e in process: new, identical and invalid files give the contract's replies and exit codes; event dispatched once for a new snapshot, never for the identical case",
       "files_hint": [
@@ -193,6 +196,8 @@
       "acs": [
         "AC-01",
         "AC-02",
+        "AC-03",
+        "AC-04",
         "AC-05",
         "AC-06",
         "AC-07",
@@ -222,6 +227,7 @@
       ],
       "dod": "all five suites pass in `make check`; contract rows of the [test plan](../test-plan.md) for AC-01, AC-02, AC-04 and AC-09 pass: value stored unrounded and shown to one decimal, stored inputs are counts and hashes only, refusals name states and no issue key, no person field anywhere; the run-time test fails when the limit is set below the measured time (checked once by hand)",
       "files_hint": [
+        "tests/test_compute_reproducibility.py",
         "tests/test_all_or_nothing.py",
         "tests/test_person_fields.py",
         "tests/test_offline.py",

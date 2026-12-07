@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Design reference for the refused-value card (m07-l06). This file plays the role of a design export:
+  `make ui-baseline` renders it once into baselines/refused-value.png, and the React component must
+  match that picture. Data is invented. Change the design here only together with a new baseline in
+  a reviewed commit; `make ui-check` never writes the baseline.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Refused value: design reference</title>
+    <style>
+      body { margin: 0; padding: 24px; background: #fff; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+      .card {
+        box-sizing: border-box; width: 420px; padding: 16px 20px;
+        background: #fff; border: 1px solid #e5e4e7; border-left: 4px solid #b42318; border-radius: 8px;
+        text-align: left; letter-spacing: normal;
+      }
+      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .metric { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #08060d; }
+      .badge {
+        font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase;
+        color: #b42318; background: #fef3f2; padding: 2px 8px; border-radius: 999px;
+      }
+      .scope { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: #6b6375; }
+      .value { margin: 12px 0 0; font-size: 32px; line-height: 40px; font-weight: 600; color: #9b97a0; }
+      .code {
+        display: inline-block; margin-top: 12px; padding: 2px 6px; border-radius: 4px;
+        font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 18px;
+        color: #08060d; background: #f4f3ec;
+      }
+      .reason { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #08060d; }
+    </style>
+  </head>
+  <body>
+    <section class="card" data-testid="refused-value" aria-label="metric-x cycle time: refused">
+      <div class="head">
+        <h2 class="metric">metric-x cycle time</h2>
+        <span class="badge">Refused</span>
+      </div>
+      <p class="scope">team-alpha · 2026-11</p>
+      <p class="value" aria-hidden="true">—</p>
+      <code class="code">period_not_closed</code>
+      <p class="reason">November 2026 is not closed yet. The value can be computed from 1 December 2026, 00:00 UTC.</p>
+    </section>
+  </body>
+</html>

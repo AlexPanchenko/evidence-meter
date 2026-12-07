@@ -117,7 +117,7 @@ schema, and the reverse. No code → say "drift skipped: no repo code yet".
 ### 13. Report and commit
 The report is the last section of `data-model.md` (not a separate folder): files written, rules-file
 differences, check results with commands, open questions, flags for the build (for example `PRAGMA
-foreign_keys = ON` in the connection helper). Commit `[<lesson>] 04: data-model for <slug> via
+foreign_keys = ON` in the connection helper). Commit `[<lesson-id>] docs(<slug>): add the data model via
 data-model-builder`.
 
 ## Changed against the plugin's generate-data-model

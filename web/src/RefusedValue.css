@@ -1,0 +1,69 @@
+.refused-value {
+  box-sizing: border-box;
+  width: 420px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid #b42318;
+  border-radius: 8px;
+  /* the card sits inside #root, which centres text and spaces letters for the page */
+  text-align: left;
+  letter-spacing: normal;
+  /* the design draws text with the browser defaults, not the page's antialiased smoothing */
+  -webkit-font-smoothing: auto;
+  text-rendering: auto;
+}
+
+.refused-value__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.refused-value__metric {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: normal; /* the global h2 rule sets its own spacing */
+}
+
+.refused-value__badge {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #b42318;
+  background: #fef3f2;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.refused-value__scope {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.refused-value__value {
+  margin-top: 12px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  color: #9b97a0;
+}
+
+.refused-value__code {
+  margin-top: 12px;
+  padding: 2px 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.refused-value__reason {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-h);
+}

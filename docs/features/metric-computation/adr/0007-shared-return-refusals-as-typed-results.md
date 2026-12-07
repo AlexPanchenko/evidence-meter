@@ -18,8 +18,9 @@ ticket: "none (capstone F1)"
 
 ## Context
 
-Seven PRD acceptance criteria end in a refusal with a plain reason (AC-04, AC-05, AC-06, AC-07, AC-09,
-AC-10, AC-12). Refusals come from three contexts and the CLI (SAD §6 flows 2 and 3). ARCHITECTURE.md fixes this for
+These PRD acceptance criteria end in a refusal with a plain reason: AC-04, AC-05, AC-06, AC-07, AC-09,
+AC-10, AC-10b (it reuses the AC-10 code) and AC-12; AC-11 picks the one reason shown when several apply.
+Refusals come from three contexts and the CLI (SAD §6 flows 2 and 3). ARCHITECTURE.md fixes this for
 Evidence Guard ("a refusal is a `Verdict` with a reason, not an error"); Computation, Collection and
 Definitions refuse before any value exists, so they need their own rule.
 

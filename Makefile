@@ -1,4 +1,4 @@
-.PHONY: sync dev dev-api dev-web test lint format migrate diagrams check
+.PHONY: sync dev dev-api dev-web test lint format migrate diagrams ui-check ui-baseline check
 
 WEB = npm --prefix web
 # mermaid-cli renders with a Chromium kept in web/node_modules (see web/.puppeteerrc.cjs).
@@ -54,6 +54,15 @@ diagrams:
 		$(WEB) exec -- mmdc --quiet -c $(CURDIR)/web/mermaid.config.json $(MMDC_FLAGS) -i "$$f" -o "var/diagrams/$$(echo $$f | tr / _)"; \
 	done
 	@if grep -l '<foreignObject' var/diagrams/*.svg; then echo "labels rendered as HTML: see web/mermaid.config.json"; exit 1; fi
+
+# Browser check of the refused-value card: Playwright CLI screenshot, pixel diff against the fixed
+# baseline (web/scripts/ui-check.sh). Not part of check: Chromium cannot start inside the agent sandbox.
+ui-check:
+	web/scripts/ui-check.sh check
+
+# Render the design mock into the baseline once; refuses when a baseline already exists.
+ui-baseline:
+	web/scripts/ui-check.sh baseline
 
 # The proving command: lint, format check, the dependency rule and all tests.
 check: lint test

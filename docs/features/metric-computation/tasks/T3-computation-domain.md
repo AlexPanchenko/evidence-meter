@@ -23,7 +23,7 @@ Pure functions: abstract transitions → passes (a reopen starts a pass; a pass 
 
 ## Definition of Done
 
-- [ ] unit tests for every AC-01, AC-01b, AC-02, AC-04, AC-08 row of the [test plan](../test-plan.md) pass on golden data, including the three pass rules and the UTC month of done
+- [ ] every unit row of the [test plan](../test-plan.md) for AC-01, AC-01b, AC-02, AC-04 and AC-08 passes on golden data, including the three pass rules and the UTC month of done
 - [ ] median of an even count and equal-timestamp tie-break covered
 - [ ] `domain` imports only the standard library and `shared` (architecture test)
 - [ ] `make check` passes
