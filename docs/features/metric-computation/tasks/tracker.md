@@ -11,7 +11,7 @@
 | [T3](T3-computation-domain.md) | Implement passes, median and cycle-time outcome in computation domain | domain | capstone owner | L | T1 | todo |
 | [T4](T4-definitions-reader.md) | Read definitions file: versions, retirement, state maps, hashes | app | capstone owner | M | T1, T2 | todo |
 | [T5](T5-collection-import.md) | Import a snapshot file into immutable collection tables | app | capstone owner | L | T1, T2, T12 | todo |
-| [T7](T7-computation-store.md) | Store measurements and state maps by measurement key | infra | capstone owner | M | T1, T2 | todo |
+| [T7](T7-computation-store.md) | Store measurements and state maps by measurement key | infra | capstone owner | M | T1, T2 | done |
 | [T6](T6-collection-latest-snapshot.md) | Serve the latest snapshot for a team and period | infra | capstone owner | S | T5 | todo |
 | [T8](T8-compute-use-case.md) | Compute use case: coverage, key lookup, match or defect, record | app | capstone owner | M | T3, T7 | todo |
 | [T9](T9-cli-import.md) | Add the import command and the in-process event dispatcher | ports | capstone owner | S | T5 | todo |
