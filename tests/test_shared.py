@@ -27,7 +27,20 @@ def test_period_accepts_year_month() -> None:
 
 @pytest.mark.parametrize(
     "bad",
-    ["2026-1", "2026-13", "2026-00", "26-11", "2026/11", "2026-11-01", " 2026-11", "", "abcd-ef"],
+    [
+        "2026-1",
+        "2026-13",
+        "2026-00",
+        "26-11",
+        "2026/11",
+        "2026-11-01",
+        " 2026-11",
+        "",
+        "abcd-ef",
+        "\uff12\uff10\uff12\uff16-11",  # full-width digits: \d matches them, a period must not
+        "0000-05",  # year 0 has no month after which it closes
+        "9999-12",  # the month after it, 10000-01, is outside datetime
+    ],
 )
 def test_period_rejects_malformed(bad: str) -> None:
     with pytest.raises(ValueError):
