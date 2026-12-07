@@ -7,8 +7,6 @@ import sqlite3
 from datetime import datetime
 
 from evidence_meter.computation.domain.measurement import Measurement, MeasurementKey
-from evidence_meter.shared.period import Period
-from evidence_meter.shared.team import Team
 
 _KEY_WHERE = (
     "team = ? AND period = ? AND definition_id = ? AND definition_version = ? "
@@ -39,15 +37,7 @@ def find(conn: sqlite3.Connection, key: MeasurementKey) -> Measurement | None:
         return None
     outcome, value, passes_counted, issues_excluded, computed_at = row
     return Measurement(
-        key=MeasurementKey(
-            team=Team(key.team.id),
-            period=Period(key.period.value),
-            definition_id=key.definition_id,
-            definition_version=key.definition_version,
-            definition_version_hash=key.definition_version_hash,
-            snapshot_hash=key.snapshot_hash,
-            state_map_hash=key.state_map_hash,
-        ),
+        key=key,
         outcome=outcome,
         value=value,
         passes_counted=passes_counted,
