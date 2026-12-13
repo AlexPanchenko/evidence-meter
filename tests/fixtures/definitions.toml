@@ -1,0 +1,22 @@
+# Synthetic definitions file for tests: invented metric and teams, no real organisation's codes.
+# A version is published or retired; the current version is the highest published one.
+
+[[definitions.cycle-time.versions]]
+version = 1
+status = "retired"
+formula = "median-pass-duration"
+unit = "days"
+minimum_passes = 5
+
+[[definitions.cycle-time.versions]]
+version = 2
+status = "published"
+formula = "median-pass-duration"
+unit = "days"
+minimum_passes = 8
+
+[state_maps.team-alpha]
+"In Progress" = "started"
+"In Review" = "started"
+Done = "done"
+"Won't Do" = "excluded"

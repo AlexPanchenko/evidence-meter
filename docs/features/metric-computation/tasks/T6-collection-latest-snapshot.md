@@ -2,7 +2,7 @@
 id: T6
 title: "Serve the latest snapshot for a team and period"
 layer: "infra"
-deps: ["T5"]
+deps: ["T5", "T16"]
 acs: ["AC-07"]
 files_hint: ["src/evidence_meter/collection/", "tests/test_collection_latest.py"]
 owner: "capstone owner"
