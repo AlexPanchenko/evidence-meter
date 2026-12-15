@@ -1,4 +1,14 @@
-.PHONY: sync dev dev-api dev-web test lint format migrate diagrams ui-check ui-baseline check
+.PHONY: wt-env sync dev dev-api dev-web test lint format migrate diagrams ui-check ui-baseline check
+
+# Per-worktree environment (scripts/wt-env.sh writes .env.worktree); the main checkout needs neither file.
+-include .env
+-include .env.worktree
+API_PORT ?= 8000
+WEB_PORT ?= 5173
+export API_PORT WEB_PORT
+ifdef EVIDENCE_METER_DB
+export EVIDENCE_METER_DB
+endif
 
 WEB = npm --prefix web
 # mermaid-cli renders with a Chromium kept in web/node_modules (see web/.puppeteerrc.cjs).
@@ -6,17 +16,21 @@ export PUPPETEER_CACHE_DIR := $(CURDIR)/web/node_modules/.cache/puppeteer
 # Extra mmdc flags; CI passes a puppeteer config there.
 MMDC_FLAGS ?=
 
+# Give this git worktree its own ports, database file and dependencies.
+wt-env:
+	scripts/wt-env.sh
+
 # Install or update both environments after a change to pyproject.toml, uv.lock or web/package-lock.json.
 sync:
 	uv sync
 	$(WEB) ci
 
-# Backend on 127.0.0.1:8000 and the web app on 127.0.0.1:5173 (it proxies /api to the backend).
+# Backend on 127.0.0.1:$(API_PORT) (8000) and the web app on :$(WEB_PORT) (5173); it proxies /api to the backend.
 dev:
 	$(MAKE) -j2 dev-api dev-web
 
 dev-api:
-	uv run uvicorn evidence_meter.entrypoints.api:app --host 127.0.0.1 --port 8000 --reload
+	uv run uvicorn evidence_meter.entrypoints.api:app --host 127.0.0.1 --port $(API_PORT) --reload
 
 dev-web:
 	$(WEB) run dev
