@@ -65,3 +65,16 @@ def test_secret_staging_hook_is_registered(settings: dict) -> None:
         for hook in entry["hooks"]
     ]
     assert any(c.endswith("/.claude/hooks/block_secret_staging.py") for c in commands)
+
+
+def test_main_push_hook_is_registered(settings: dict) -> None:
+    # m09-l02: the PreToolUse hook blocks a push that could land on main (behaviour:
+    # tests/test_main_push_hook.py); the deny rule on `git push` stays as the permission layer.
+    commands = [
+        hook["command"]
+        for entry in settings["hooks"]["PreToolUse"]
+        if entry["matcher"] == "Bash"
+        for hook in entry["hooks"]
+    ]
+    assert any(c.endswith("/.claude/hooks/block_main_push.py") for c in commands)
+    assert "Bash(git push *)" in _rules(settings)["deny"]

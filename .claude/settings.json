@@ -52,7 +52,7 @@
   "hooks": {
     "PreToolUse": [
       { "matcher": "Bash",
-        "hooks": [ { "type": "command", "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block_secret_staging.py" } ] }
+        "hooks": [ { "type": "command", "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block_secret_staging.py" }, { "type": "command", "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block_main_push.py" } ] }
      ]
   },
   "sandbox": {
