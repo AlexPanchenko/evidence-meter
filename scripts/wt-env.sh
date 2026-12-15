@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Give the current git worktree its own environment: API and web ports, SQLite file, dependencies.
-#   scripts/wt-env.sh          # write .env.worktree, install Python deps, migrate the worktree DB
-#   scripts/wt-env.sh --web    # also `npm ci` in web/ (slow; only if you run the web app here)
+#   scripts/wt-env.sh             # write .env.worktree, install Python and web deps, migrate the worktree DB
+#   scripts/wt-env.sh --no-web    # skip `npm ci` in web/ (a worktree that never runs `make check` or the web app)
 # The main checkout keeps 8000 / 5173 and var/evidence-meter.sqlite3. `make` reads .env.worktree
 # after .env, so these values win over a copied .env. The file is git-ignored (.env.*).
 set -euo pipefail
@@ -34,5 +34,5 @@ EOF
 echo "worktree $name: api :$api  web :$web  db $db"
 
 uv sync --quiet
-[ "${1:-}" = "--web" ] && npm --prefix web ci --silent
+[ "${1:-}" = "--no-web" ] || npm --prefix web ci --silent
 EVIDENCE_METER_DB="$db" uv run python -m evidence_meter.platform.migrate
