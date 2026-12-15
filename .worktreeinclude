@@ -1,0 +1,9 @@
+# Ignored files copied into every new Claude Code worktree (gitignore syntax).
+# Only files that are git-ignored AND exist in the main checkout are copied.
+# Dependencies are not copied: scripts/wt-env.sh installs them inside the worktree.
+.env
+.env.local
+.claude/settings.local.json
+CLAUDE.local.md
+# Deliberately not listed: private/, *.private.*, identifiers.local.* (organisation codes and
+# client identifiers stay in one place outside the repo; EVIDENCE_METER_DEFINITIONS points to them).

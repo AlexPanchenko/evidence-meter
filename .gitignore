@@ -51,3 +51,6 @@ web/dist/
 # Per-developer SDLC plugin settings and agent worktrees
 .claude/*.local.md
 .worktrees/
+
+# Claude Code worktrees (claude --worktree <name>) live here
+.claude/worktrees/
