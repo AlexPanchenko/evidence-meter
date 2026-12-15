@@ -11,7 +11,7 @@ from evidence_meter import __version__
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="evidence-meter",
-        description="Collect, compute and guard team metrics.",
+        description="Collect, compute, guard and report team metrics.",
     )
     parser.add_argument("--version", action="version", version=f"evidence-meter {__version__}")
     parser.add_subparsers(dest="command", title="commands")
