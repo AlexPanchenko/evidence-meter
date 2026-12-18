@@ -78,3 +78,14 @@ def test_main_push_hook_is_registered(settings: dict) -> None:
     ]
     assert any(c.endswith("/.claude/hooks/block_main_push.py") for c in commands)
     assert "Bash(git push *)" in _rules(settings)["deny"]
+
+
+def test_pr_create_is_allowed(settings: dict) -> None:
+    # m09-l03: opening a PR is reversible (a PR can be closed), so it runs without a question.
+    assert "Bash(gh pr create *)" in _rules(settings)["allow"]
+
+
+def test_pr_merge_always_asks(settings: dict) -> None:
+    # m09-l03: a merge puts code on main and cannot be taken back quietly, so it always asks.
+    assert "Bash(gh pr merge *)" in _rules(settings)["ask"]
+    assert not [r for r in _rules(settings)["allow"] if r.startswith("Bash(gh pr merge")]
