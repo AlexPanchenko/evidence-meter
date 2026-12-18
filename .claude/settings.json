@@ -20,12 +20,14 @@
       "Bash(git log *)",
       "Bash(git show *)",
       "Bash(git branch)",
-      "Bash(git branch --show-current)"
+      "Bash(git branch --show-current)",
+      "Bash(gh pr create *)"
     ],
     "ask": [
       "Bash(git commit *)",
       "Bash(uv add *)",
-      "Bash(uv remove *)"
+      "Bash(uv remove *)",
+      "Bash(gh pr merge *)"
     ],
     "deny": [
       "Bash(git push)",

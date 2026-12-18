@@ -73,8 +73,9 @@ The repository and everything built from it may become public, and a public copy
 The project is the capstone of the Agentic Engineering 3.0 course; the history is the evidence of the build.
 
 - Branches: GitHub Flow. `main` stays green; each change goes on a short branch `<feature-or-step>-<topic>`
-  (`f1-spec-package`, `f1-cli-compute`) that lives a day or two. The owner pushes it and opens a draft PR
-  after the first commit, so review starts early; merge only through a reviewed PR.
+  (`f1-spec-package`, `f1-cli-compute`) that lives a day or two. The owner pushes it after the first
+  commit and a draft PR opens then (see Pull requests), so review starts early; merge only through a
+  reviewed PR.
 - Commit subject: `[<lesson-id>] <type>(<scope>): <what>`, Conventional Commits after the lesson id, e.g.
   `[m06-l08] feat(cli): add compute command`; types `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. A
   change for several lessons of one step names them all: `[m04-l02 m04-l04] docs: ...`. Earlier commits
@@ -87,3 +88,17 @@ The project is the capstone of the Agentic Engineering 3.0 course; the history i
   PreToolUse hook blocks staging them.
 - When a lesson's evidence is complete, tag the last commit `ae3/<lesson-id>` with `git tag -a`, because
   `git push --follow-tags` pushes only annotated tags. Never move a pushed tag.
+
+## Pull requests
+
+- Platform: GitHub, through `gh`. The owner pushes the branch first; then open the PR as a draft with
+  `gh pr create --draft --base main --title "..." --body-file var/pr-body.md` (`var/` is not tracked).
+- Title: the same form as a commit subject, `[<lesson-id>] <type>(<scope>): <what>`.
+- Body: read `git log main..HEAD` and `git diff main...HEAD`, then fill every section of
+  `.github/pull_request_template.md` from them. `gh pr create --body-file` does not apply the template, so
+  copy its sections in. Claim only what the diff or a command you ran shows; `How to check` gives the
+  command and its result.
+- Link the issue with `Closes #<n>` in the body. If you do not know the issue, ask; never invent a number.
+- One PR, one topic. The repository is public: no real names, clients or secrets in the title or body.
+- Merging is the owner's decision: `gh pr merge` asks every time (`.claude/settings.json`); never merge
+  through `gh api` or another route around that question.
