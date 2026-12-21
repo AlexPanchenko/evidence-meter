@@ -49,6 +49,25 @@ The repository and everything built from it may become public, and a public copy
 - Results are team-level only. Do not add an output, a column or a log line that shows a value per person,
   because the tool must not become a ranking of people.
 
+## Review guidelines
+
+Read by every reviewer on a pull request (Claude through `CLAUDE.md`, Codex, Copilot). Each finding names
+`file:line`, its priority and a concrete fix.
+
+- **P0, blocks merge.**
+  - A value per person: an output, column, API field or log line that shows a metric for one person
+    instead of a team. The tool must not rank people.
+  - Data that looks real: an organisation, client, project key, person or internal URL in code, tests,
+    fixtures, docs or a commit message, or a read of the private definitions files copied into the
+    repository.
+  - A secret or token in the change.
+  - A metric value returned when the data cannot support it, instead of a refusal.
+- **P1, fix before merge.**
+  - A change with behaviour and no test; a metric without hand-computed golden data.
+  - An import that breaks the dependency rule (see Architecture).
+  - A wrong boundary or edge case in a computation (period, empty input, time zone).
+- Style and naming are not findings: `make lint` owns them. A review adds to `make check`, never replaces it.
+
 ## Changes Claude does not make
 
 - `.claude/settings.json` and `.claude/settings.local.json` are the team's controls and are write-denied
