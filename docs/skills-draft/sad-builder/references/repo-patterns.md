@@ -40,7 +40,7 @@ drawn as containers because their boundaries are the architecture; `shared` and 
 - Standard library first; a new dependency needs the owner's OK and a licence check.
 - Synthetic data only in the repo; private codes, thresholds and state names in `~/.config/evidence-meter/`.
 - Team-level only: nothing per person in outputs, records or logs.
-- Commit subjects follow AGENTS.md (lesson id prefix in this repo); `make check` before each commit.
+- Commit subjects follow AGENTS.md (Conventional Commits, lesson id in the body); `make check` before each commit.
 
 ## Template rows that are usually the same
 
