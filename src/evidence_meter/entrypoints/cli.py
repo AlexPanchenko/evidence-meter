@@ -5,6 +5,7 @@ Entry point: parses arguments, calls the context handlers in order and dispatche
 """
 
 import argparse
+import sqlite3
 import sys
 import traceback
 from collections.abc import Callable
@@ -56,6 +57,11 @@ def _refuse(refusal: Refusal) -> int:
     return EXIT_REFUSAL
 
 
+def _not_set_up(error: sqlite3.OperationalError) -> bool:
+    """True when `make migrate` was never run: no database file, or one without the tables."""
+    return "no such table" in str(error) or not config.load().db.exists()
+
+
 def _import(args: argparse.Namespace, now: datetime, dispatcher: Dispatcher) -> int:
     team: Team = args.team
     period: Period = args.period
@@ -96,6 +102,15 @@ def main(
         return EXIT_OK
     try:
         return _import(args, now(), dispatcher or Dispatcher())
+    except sqlite3.OperationalError as error:
+        if _not_set_up(error):
+            print(
+                "Error: the database is not set up; run `make migrate` first. Nothing stored.",
+                file=sys.stderr,
+            )
+        else:
+            traceback.print_exc()
+        return EXIT_ERROR
     except Exception:
         traceback.print_exc()
         return EXIT_ERROR

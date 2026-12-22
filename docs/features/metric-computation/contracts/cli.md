@@ -32,7 +32,7 @@ No `--output` format flag: no PRD criterion or flow asks for machine-readable ou
 | Code | Class | Meaning | Origin |
 |---|---|---|---|
 | 0 | success | Measurement recorded, or matches the earlier one; snapshot stored, or identical to a stored one | flow 1 `alt no measurement` / `else same key, same value`; flow 3 `alt no snapshot with this hash` / `else same hash` |
-| 1 | unexpected error | Unhandled error; traceback on stderr, nothing recorded (one transaction) | SAD §8 Transactions |
+| 1 | unexpected error | Unhandled error; traceback on stderr, nothing recorded (one transaction). When the database is not set up: one line on stderr that names `make migrate`, no traceback | SAD §8 Transactions; release 0.2.1 |
 | 2 | usage error | Bad arguments (argparse, for example `--period 2026-13`), or a malformed definitions file; nothing recorded, no refusal code | F1 ADR 0007 ("usage errors"); SAD §6 note after flow 2 (no §6 branch, owner decision T12) |
 | 3 | refusal | Nothing computed or stored; the refusal code on stderr says why | flow 2 every branch; flow 3 `alt period not closed`, `alt file unreadable, not JSON or not the snapshot shape` |
 | 4 | reproducibility defect | Same measurement key, different value or inputs; nothing shown, nothing recorded | flow 1 `else same key, different value or inputs`; PRD AC-03 |
