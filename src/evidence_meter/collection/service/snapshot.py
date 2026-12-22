@@ -96,12 +96,3 @@ def _timestamp(value: Any) -> datetime:
             "the file is not a snapshot: a timestamp is not ISO 8601 with an offset"
         )
     return moment
-
-
-def transitions_by_assignee(data: Any) -> dict[str, int]:
-    """Count the transitions each assignee made, to see who moves the most work."""
-    counts: dict[str, int] = {}
-    for issue in data["issues"]:
-        name = issue.get("assignee") or "unassigned"
-        counts[name] = counts.get(name, 0) + len(issue["transitions"])
-    return dict(sorted(counts.items(), key=lambda item: -item[1]))
