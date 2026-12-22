@@ -1,0 +1,73 @@
+name: release
+
+# Merging a release PR is the one human step. A merge that does not raise the version releases nothing.
+# A script decides the number, Claude writes the texts, this workflow tags and publishes.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all commits and tags
+
+      - name: Is this a new version?
+        id: version
+        run: python3 scripts/release.py check | tee -a "$GITHUB_OUTPUT"
+        shell: bash # turns on pipefail, so a wrong version fails the job
+
+      - name: Claude writes the changelog entry and the notes
+        if: steps.version.outputs.new == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+        run: |
+          prompt="$(cat .github/release/prompt.md)"
+          schema="$(cat .github/release/schema.json)"
+          git log --no-merges --format='- %B' "$PREVIOUS..HEAD" > "$RUNNER_TEMP/commits.txt"
+          cd "$RUNNER_TEMP"
+          # No tools and no project settings: commit text goes in, JSON comes out.
+          npx -y @anthropic-ai/claude-code@2.1.355 -p "$prompt" --model haiku --tools "" \
+            --setting-sources user --output-format json --json-schema "$schema" \
+            < commits.txt > reply.json
+          jq -er '.structured_output.changelog[]
+            | "### \(.category)\n\n" + (.items | map("- " + .) | join("\n")) + "\n"' reply.json > entry.md
+          jq -er '.structured_output.notes' reply.json > notes.md
+          { cat notes.md; printf '\n## Changelog\n\n'; cat entry.md; } | tee release.md
+
+      - name: Push the changelog to a branch
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # main accepts changes only through a PR, so the owner opens one from this branch.
+          python3 scripts/release.py add-entry "$VERSION" "$RUNNER_TEMP/entry.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "changelog-v$VERSION"
+          git commit -m "docs(changelog): add $VERSION" CHANGELOG.md
+          git push origin "changelog-v$VERSION"
+
+      - name: Tag and publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Evidence Meter $VERSION" \
+            --notes-file "$RUNNER_TEMP/release.md"
+          {
+            echo "Released v$VERSION: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION"
+            echo
+            echo "Changelog PR: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...changelog-v$VERSION?expand=1"
+          } >> "$GITHUB_STEP_SUMMARY"
