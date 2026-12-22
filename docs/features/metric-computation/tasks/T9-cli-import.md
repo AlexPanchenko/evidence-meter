@@ -7,7 +7,7 @@ acs: ["AC-06", "AC-07", "AC-12"]
 files_hint: ["src/evidence_meter/entrypoints/cli.py", "src/evidence_meter/entrypoints/dispatch.py", "tests/test_cli_import.py"]
 owner: "capstone owner"
 estimate: "S"
-status: "todo"
+status: "done"
 wave: 4
 ---
 
@@ -23,10 +23,10 @@ wave: 4
 
 ## Definition of Done
 
-- [ ] e2e in process: new, identical and invalid files give the contract's replies and exit codes
-- [ ] `import` of a period that is not closed is refused with `period_not_closed` (exit 3) before the file is read, and stores nothing (AC-06)
-- [ ] event dispatched once for a new snapshot, never for the identical case
-- [ ] `make check` passes
+- [x] e2e in process: new, identical and invalid files give the contract's replies and exit codes
+- [x] `import` of a period that is not closed is refused with `period_not_closed` (exit 3) before the file is read, and stores nothing (AC-06)
+- [x] event dispatched once for a new snapshot, never for the identical case
+- [x] `make check` passes
 
 ## Notes
 
