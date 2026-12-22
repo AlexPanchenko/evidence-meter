@@ -107,6 +107,10 @@ The project is the capstone of the Agentic Engineering 3.0 course; the history i
 - Undo a committed change with `git revert`, never `git reset --hard` (denied). Never force-push.
 - Never stage a secret: `.env`, `*.pem`, `*.key`, `credentials*` stay out of git (`.gitignore`); a
   PreToolUse hook blocks staging them.
+- Release: a PR that raises the version in `pyproject.toml`, `src/evidence_meter/__init__.py`, `uv.lock` and
+  `tests/test_package.py` to what `uv run python scripts/release.py next` prints. Merging it runs
+  `.github/workflows/release.yml`: it writes the texts, tags, publishes, and pushes `CHANGELOG.md` to a branch
+  for the owner's PR. Any other merge releases nothing.
 - When a lesson's evidence is complete, tag the last commit `ae3/<lesson-id>` with `git tag -a`, because
   `git push --follow-tags` pushes only annotated tags. Never move a pushed tag.
 
