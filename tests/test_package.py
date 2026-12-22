@@ -2,4 +2,4 @@ import evidence_meter
 
 
 def test_package_exposes_version() -> None:
-    assert evidence_meter.__version__ == "0.2.0"
+    assert evidence_meter.__version__ == "0.2.1"
