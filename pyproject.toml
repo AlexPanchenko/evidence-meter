@@ -1,6 +1,6 @@
 [project]
 name = "evidence-meter"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turns a written guide of engineering metrics into a tested tool."
 readme = "README.md"
 requires-python = ">=3.12"
