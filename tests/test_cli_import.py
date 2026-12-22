@@ -4,6 +4,7 @@ End to end in process on a migrated temporary database; the clock and the dispat
 Every value is invented.
 """
 
+import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -166,6 +167,32 @@ def test_unexpected_error_exits_1_with_a_traceback(
     assert code == 1
     assert out == ""
     assert "RuntimeError: synthetic failure" in err
+
+
+@pytest.mark.parametrize("db_path", ["no-tables.sqlite3", "no-folder/new.sqlite3"])
+def test_database_that_is_not_set_up_names_the_command_to_run(
+    run, events: list[object], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, db_path: str
+) -> None:
+    # A fresh clone has no var/ folder; a folder without `make migrate` gives a file without tables.
+    monkeypatch.setenv("EVIDENCE_METER_DB", str(tmp_path / db_path))
+    code, out, err = run("import", str(FIXTURE), *ARGS)
+    assert code == 1
+    assert out == ""
+    assert err == "Error: the database is not set up; run `make migrate` first. Nothing stored.\n"
+    assert events == []
+
+
+def test_other_database_errors_keep_the_traceback(
+    run, db: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def locked(*_: object, **__: object) -> None:
+        raise sqlite3.OperationalError("database is locked")
+
+    monkeypatch.setattr(cli, "import_snapshot", locked)
+    code, _, err = run("import", str(FIXTURE), *ARGS)
+    assert code == 1
+    assert "Traceback" in err
+    assert "database is locked" in err
 
 
 def test_replies_name_no_issue_key_or_person(run, tmp_path: Path) -> None:
