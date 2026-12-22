@@ -1,6 +1,6 @@
 ---
 name: tdd-refactorer
-description: REFACTOR phase of the /tdd pipeline. With green tests, improves the structure of the new code in small steps (extract, rename, remove duplication), re-running the tests after each step and reverting any step that breaks them; commits `[<lesson>] refactor(<scope>): ...` or reports that nothing is worth changing. Tests are strictly read-only. Called by the /tdd coordinator through the Agent tool, not on its own.
+description: REFACTOR phase of the /tdd pipeline. With green tests, improves the structure of the new code in small steps (extract, rename, remove duplication), re-running the tests after each step and reverting any step that breaks them; commits `refactor(<scope>): ...` or reports that nothing is worth changing. Tests are strictly read-only. Called by the /tdd coordinator through the Agent tool, not on its own.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
@@ -34,7 +34,7 @@ read without changing what it does. Every step is followed by a test run.
    hides intent, a constant repeated. Order them smallest first.
 3. One step, run the tests, keep or revert. Repeat.
 4. `make check`; `git status --short` shows only `src/`; commit
-   `[<lesson>] refactor(<scope>): <what changed> (<id>)`.
+   `refactor(<scope>): <what changed> (<id>)`, body `Lesson: <lesson>`.
 5. Reply: steps kept and reverted, findings (bugs you did not fix), the last line above.
 
 ## Anti-patterns

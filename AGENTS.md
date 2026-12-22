@@ -95,10 +95,12 @@ The project is the capstone of the Agentic Engineering 3.0 course; the history i
   (`f1-spec-package`, `f1-cli-compute`) that lives a day or two. The owner pushes it after the first
   commit and a draft PR opens then (see Pull requests), so review starts early; merge only through a
   reviewed PR.
-- Commit subject: `[<lesson-id>] <type>(<scope>): <what>`, Conventional Commits after the lesson id, e.g.
-  `[m06-l08] feat(cli): add compute command`; types `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. A
-  change for several lessons of one step names them all: `[m04-l02 m04-l04] docs: ...`. Earlier commits
-  use `[<lesson-id>] <what>` and stay as they are.
+- Commit subject: `<type>(<scope>): <what>`, plain Conventional Commits, e.g. `feat(cli): add compute command`;
+  types `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`. The type comes first because the release
+  version is computed from it: `fix` raises PATCH, `feat` raises MINOR.
+- The lesson id goes in the commit body, as the last paragraph: `Lesson: m06-l08`. A change for several
+  lessons of one step names them all: `Lesson: m04-l02, m04-l04`. Commits up to `v0.1.0` carry the id in
+  brackets at the start of the subject and stay as they are.
 - One or more commits per lesson, never one commit across unrelated lessons; one logical change per commit
   (split mixed changes before committing). Commit only what the lesson changed; `make check` passes first.
 - Review the diff (`git diff --staged` or `/diff`) before every commit.
@@ -112,7 +114,7 @@ The project is the capstone of the Agentic Engineering 3.0 course; the history i
 
 - Platform: GitHub, through `gh`. The owner pushes the branch first; then open the PR as a draft with
   `gh pr create --draft --base main --title "..." --body-file var/pr-body.md` (`var/` is not tracked).
-- Title: the same form as a commit subject, `[<lesson-id>] <type>(<scope>): <what>`.
+- Title: the same form as a commit subject, `<type>(<scope>): <what>`. The lesson id goes under `## Why`.
 - Body: read `git log main..HEAD` and `git diff main...HEAD`, then fill every section of
   `.github/pull_request_template.md` from them. `gh pr create --body-file` does not apply the template, so
   copy its sections in. Claim only what the diff or a command you ran shows; `How to check` gives the

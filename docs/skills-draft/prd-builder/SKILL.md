@@ -82,7 +82,7 @@ Write the PRD (`--out` path if given). Run and show:
 - every §10 code matches `^(collection|definitions|computation|evidence_guard|reporting)\.[a-z_]+$`;
 - `grep -c '^## '` → 12 (11 sections + 6.1).
 Then the repository's proving command (`make check`) and propose the commit
-`[<lesson-id>] 02: PRD for <slug> via prd-builder`. Next: the owner sets Approved; then architecture design.
+`docs(<slug>): add the PRD via prd-builder`. Next: the owner sets Approved; then architecture design.
 
 ## Definition of done
 

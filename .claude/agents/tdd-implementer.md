@@ -1,6 +1,6 @@
 ---
 name: tdd-implementer
-description: GREEN phase of the /tdd pipeline. Reads the committed failing tests as a read-only contract, writes the minimal implementation behind the stub until the tests and `make check` pass, commits `[<lesson>] feat(<scope>): ...` and stops. Never edits tests. Called by the /tdd coordinator through the Agent tool, not on its own.
+description: GREEN phase of the /tdd pipeline. Reads the committed failing tests as a read-only contract, writes the minimal implementation behind the stub until the tests and `make check` pass, commits `feat(<scope>): ...` and stops. Never edits tests. Called by the /tdd coordinator through the Agent tool, not on its own.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
@@ -33,7 +33,7 @@ you make them pass with the least code, commit and stop. Refactoring is not your
 3. Run the tests; diagnose each failure from its message; change code, never the test. Count your runs.
 4. `make check`; fix until exit 0.
 5. `git status --short`: only `src/` (and nothing under `tests/`). `git add` those; commit
-   `[<lesson>] feat(<scope>): implement to make tests pass (<id>)`.
+   `feat(<scope>): implement to make tests pass (<id>)`, body `Lesson: <lesson>`.
 6. Reply: test runs until green, each failure and the change that fixed it, any test you wanted to change
    and why, the `make check` tail, `GREEN phase commit: <SHA>`.
 

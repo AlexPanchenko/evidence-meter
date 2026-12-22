@@ -108,7 +108,7 @@ earlier Deferral is closed or carried forward by name.
 
 ### 11. Self-check, commit, handoff
 Run `python3 -I scripts/check_contract.py docs/features/<slug>/contracts` → exit 0. Propose one commit per
-run (`[<lesson>] <slug> contract via contract-builder`). Hand off: PASS or PASS (with deferrals) →
+run (`docs(<slug>): add the contract via contract-builder`). Hand off: PASS or PASS (with deferrals) →
 `/sdlc:break-tasks <slug>`; FAIL → the source to fix, then `--reconcile`.
 
 ## What changed against the plugin's api-forge
