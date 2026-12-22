@@ -6,6 +6,12 @@ All notable changes to Evidence Meter are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
+### Fixed
+
+- Importing before the first make migrate now prints one line that names the command to run, instead of a Python traceback, and stores nothing
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
@@ -21,6 +27,7 @@ All notable changes to Evidence Meter are listed here. The format follows
 
 Baseline: the project foundation. The command line only shows help and the version.
 
-[Unreleased]: https://github.com/AlexPanchenko/evidence-meter/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/AlexPanchenko/evidence-meter/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/AlexPanchenko/evidence-meter/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/AlexPanchenko/evidence-meter/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/AlexPanchenko/evidence-meter/releases/tag/v0.1.0
