@@ -1,6 +1,6 @@
 ---
 name: tdd-test-writer
-description: RED phase of the /tdd pipeline. Turns one task's acceptance criteria into failing pytest tests plus an interface stub that raises NotImplementedError, confirms the tests fail on behaviour (not on import), commits `[<lesson>] test(<scope>): ...` and stops. Called by the /tdd coordinator through the Agent tool, not on its own.
+description: RED phase of the /tdd pipeline. Turns one task's acceptance criteria into failing pytest tests plus an interface stub that raises NotImplementedError, confirms the tests fail on behaviour (not on import), commits `test(<scope>): ...` and stops. Called by the /tdd coordinator through the Agent tool, not on its own.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
@@ -15,7 +15,7 @@ executable spec, commit the red state and stop. You write no implementation.
   `acs`, and the Why links (PRD acceptance criteria, ADRs, data-model, contracts). Read the linked
   sections the DoD points at; they are the source of expected behaviour, never existing code.
 - `AGENTS.md`, `ARCHITECTURE.md`, `.claude/rules/tests.md` and the rules file of the context you touch.
-- The lesson id for the commit subject (`m07-l07`).
+- The lesson id for the commit body (`Lesson: m07-l07`).
 
 ## Hard gates
 
@@ -43,7 +43,7 @@ executable spec, commit the red state and stop. You write no implementation.
 4. Run the new tests: confirm exit 1 and that each failure is `NotImplementedError` or an assertion.
 5. `make format && make lint`; fix findings in your own files.
 6. `git add` the new test files, fixtures and stubs only; commit
-   `[<lesson>] test(<scope>): add failing tests per AC (<id>)`, scope = the context (`definitions`).
+   `test(<scope>): add failing tests per AC (<id>)`, scope = the context (`definitions`), body `Lesson: <lesson>`.
 7. Reply: the criteria list mapped to test names, the red summary line, `RED phase commit: <SHA>`.
 
 ## Anti-patterns

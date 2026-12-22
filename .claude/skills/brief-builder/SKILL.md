@@ -113,8 +113,8 @@ dates. The two parked approaches go to §14 with a revisit trigger.
 Fix and re-run until clean.
 
 ### 14. Commit and hand-off
-Run the repository's proving command, then propose the commit (the repository's subject convention first,
-e.g. `[lesson-id] 01: idea-brief for <slug>`). Next: `write-prd <slug>` or the owner's own PRD skill.
+Run the repository's proving command, then propose the commit (the repository's subject convention,
+e.g. `docs(<slug>): add the idea brief`). Next: `write-prd <slug>` or the owner's own PRD skill.
 
 ## Definition of done
 - Brief and glossary exist; every checkpoint was answered by the owner.
